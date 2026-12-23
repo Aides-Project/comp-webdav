@@ -39,7 +39,7 @@ There is no component database or migration. Revoking a grant or removing the co
 
 ## Verify
 
-Use Node.js 24.12+ and a reviewed components checkout supporting host v1 at 0.8.0. Before enabling CI, confirm both workflow pins reference such a revision. A legacy pin requiring 0.9.0 blocks checks and release. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. Use an empty output directory.
+Use Node.js 24.12+ and a reviewed components checkout supporting host v1 at 0.8.0. Use the same revision as the two pinned workflows. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. Use an empty output directory.
 
 ~~~sh
 for check in inspect validate locales test
