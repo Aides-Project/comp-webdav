@@ -1191,6 +1191,575 @@
         "create",
         "outbound"
       ]
+    },
+    {
+      "id": "replace",
+      "name": "Review conditional replacement",
+      "aliases": [
+        "复核按版本替换"
+      ],
+      "description": "Replace only the selected version with the authorized local file. Check the read-back digest.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "handle",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "update",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "update",
+        "outbound"
+      ]
+    },
+    {
+      "id": "mkdir",
+      "name": "Review new WebDAV folder",
+      "aliases": [
+        "复核新建 WebDAV 文件夹"
+      ],
+      "description": "Propose one new folder under an existing parent. Use a complete relative path.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "create",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "create",
+        "outbound"
+      ]
+    },
+    {
+      "id": "copy",
+      "name": "Review WebDAV copy",
+      "aliases": [
+        "复核 WebDAV 复制"
+      ],
+      "description": "Copy a file to a new relative path within the same root. Use the exact quoted strong source ETag. Never overwrite.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "destination",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "create",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "create",
+        "outbound"
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Review move or rename",
+      "aliases": [
+        "复核移动或改名"
+      ],
+      "description": "Move or rename a file within this root. Require a quoted strong source ETag and a complete new path. Never overwrite.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "destination",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "update",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "update",
+        "outbound"
+      ]
     }
   ]
 }

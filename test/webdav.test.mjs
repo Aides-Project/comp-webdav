@@ -58,3 +58,20 @@ test('Bytes stay on the host and final save requires a staged descriptor and out
   assert.equal(operations.save.execution.action, 'create')
   assert.ok(!('transfer' in digest.input.properties))
 })
+
+test('Separate create and replace, require source version for every file change', () => {
+  for (const id of ['replace','copy','move']) {
+    const op = operations[id]
+    assert.ok(op.input.required.includes('etag'))
+    assert.equal(op.input.properties.etag.minLength, 2)
+    assert.equal(op.input.properties.etag.maxLength, 512)
+    assert.ok(!('overwrite' in op.input.properties))
+    if (id !== 'replace') assert.ok(op.input.required.includes('destination'))
+  }
+  assert.equal(operations.upload.execution.action, 'create')
+  assert.ok(!('etag' in operations.upload.input.properties))
+  assert.deepEqual(operations.replace.availability, ['view'])
+  assert.deepEqual(connector.operations.filter(op=>op.availability.includes('agent')).map(op=>op.id).sort(),
+    ['browse','copy','inspect','mkdir','move'])
+  assert.ok(!connector.operations.some(op=>op.effects.includes('delete')))
+})

@@ -31,11 +31,16 @@
       ],
       "aliases": [
         "浏览 WebDAV 目录",
-        "查找 Nextcloud 文件"
+        "查找 Nextcloud 文件",
+        "移动 WebDAV 文件",
+        "复制 WebDAV 文件",
+        "新建 WebDAV 文件夹"
       ],
       "examples": [
         "List the reports in my selected WebDAV folder.",
-        "查看已选网盘中报告的修改时间。"
+        "查看已选网盘中报告的修改时间。",
+        "Move the selected report to Archive without replacing anything.",
+        "请把报告复制到归档目录，保留原件。"
       ]
     }
   ]
