@@ -231,7 +231,8 @@
               "restricted",
               "rateLimited",
               "unavailable",
-              "unsupported"
+              "unsupported",
+              "offline"
             ]
           },
           "source": {
@@ -343,7 +344,8 @@
                     "restricted",
                     "rateLimited",
                     "unavailable",
-                    "unsupported"
+                    "unsupported",
+                    "offline"
                   ]
                 },
                 "source": {

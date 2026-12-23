@@ -24,7 +24,7 @@
   "action.copy": "复核 WebDAV 复制",
   "action.move": "复核移动或改名",
   "action.snapshot": "查看最近更改快照",
-  "field.source": "账户",
+  "field.source": "连接",
   "field.status": "状态",
   "field.asOf": "检查时间",
   "field.path": "相对路径",
@@ -44,10 +44,10 @@
   "field.offset": "本机下一页起始位置",
   "binding": "主机与绑定",
   "input.path": "文件夹路径，留空返回根目录",
-  "hint.root": "目录名用 / 分隔，保留原名。切换文件夹时将起始位置设为 0，再重新加载。",
+  "hint.root": "目录名用 / 分隔，保留原名。切换目录时从 0 开始。更换根目录前，请在“账户”中核对连接。",
   "listing": "文件夹内容",
   "input.offset": "起始位置（从 0 开始）",
-  "hint.states": "partial 表示部分结果，逐项检查 HTTP 错误。−1 表示大小未知。rateLimited 时按提示等待。restricted 请核对权限，unavailable 请检查连接，unsupported 请检查服务器能力。",
+  "hint.states": "partial 时逐项核对 HTTP 状态码。−1 表示大小未知。offline 表示离线，请恢复网络后重新加载。rateLimited 时按提示等待。restricted 请核对权限，unavailable 请检查连接，unsupported 请检查服务器能力。",
   "input.item": "完整相对路径，含名称",
   "input.etag": "强 ETag，保留英文双引号",
   "hint.tag": "仅下载最新版本可省略 ETag。",
@@ -68,5 +68,5 @@
   "input.localOffset": "本机起始位置，重新加载生效",
   "hint.scope": "所选根目录下最近更改的最多 8 项，仅此层级。",
   "changes": "最近修改",
-  "hint.snapshot": "unavailable 或已过期的快照无法确认现状。请单独允许联网定时刷新。partial 表示部分日期缺失。"
+  "hint.snapshot": "快照过期或 unavailable 时无法确认现状。请在“账户”中核对连接，并单独允许联网定时刷新。partial 表示部分日期缺失。"
 }

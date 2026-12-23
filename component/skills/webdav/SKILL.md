@@ -21,6 +21,9 @@ path, asOf, time zone and missing metadata. Size -1 means unknown. If partial,
 describe failures by HTTP code and limit claims to visible rows. Missing time
 does not mean unchanged. Check the user's time zone for dates. Respect
 retryAfter on rateLimited and stop for restricted, unsupported or unavailable.
+If offline, ask the user to reconnect before reloading. A paused or expired
+connection needs attention in Accounts. Never interpret these states as an
+empty directory, show stale contents or retry through another connection.
 An empty response to inspect can mean the item was not found. Do not treat
 a failed lookup as permission to write.
 

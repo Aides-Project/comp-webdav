@@ -12,6 +12,7 @@ import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import contracts from './fixtures/contracts.json' with {type:'json'}
 import normal from './fixtures/normal.json' with {type:'json'}
 import degraded from './fixtures/degraded.json' with {type:'json'}
+import offline from './fixtures/offline.json' with {type:'json'}
 import access from './fixtures/access.json' with {type:'json'}
 
 const controls = nodes => nodes.flatMap(n=>[n,...controls(n.children ?? [])])
@@ -84,12 +85,17 @@ test('View and Widget fixtures conform to each operation and keep protocol error
   assert.equal(degraded.snapshot.stale,true)
   assert.equal(access.browse.retryAfter,17)
   assert.equal(access.snapshot.status,'unavailable')
-  const examples=[normal,degraded,access].flatMap(data=>Object.entries(data).map(([operation,output])=>({
-    connector:'webdav',operation,caller:operation==='snapshot'?'widget':'view',input:{},output,expect:'accept'
+  assert.equal(offline.browse.status,'offline')
+  assert.equal(offline.browse.summary[0].status,'offline')
+  assert.deepEqual(offline.browse.items,[])
+  assert.deepEqual(offline.browse.summary[0].path,offline.browse.path)
+  const examples=[normal,degraded,access,offline].flatMap(data=>Object.entries(data).map(([operation,output])=>({
+    connector:'webdav',operation,caller:operation==='snapshot'?'widget':'view',
+    input:operation==='browse'?{path:output.path}:{},output,expect:'accept'
   })))
   const cases=join(tmp,'fixtures.json')
   writeFileSync(cases,JSON.stringify([...contracts,...examples]))
-  assert.equal(run('test','component',cases).cases,contracts.length+9)
+  assert.equal(run('test','component',cases).cases,contracts.length+10)
 })
 
 test('Discover a partial language and verify an isolated archive without starter files',{skip:!cli},t=>{
