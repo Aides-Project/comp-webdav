@@ -1,0 +1,38 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import connector from '../component/connector/webdav.json' with {type:'json'}
+import manifest from '../component/component.json' with {type:'json'}
+import cases from './fixtures/contracts.json' with {type:'json'}
+
+const operations = Object.fromEntries(connector.operations.map(op => [op.id, op]))
+
+test('One host-controlled connection and root, explicit callers and closed requests', () => {
+  assert.equal(manifest.minAidesVersion, '0.8.0')
+  assert.deepEqual(connector.connections, [{id:'webdav',origin:'https://webdav.invalid'}])
+  assert.deepEqual(connector.resources, [{id:'dav',type:'resource'}])
+  for (const op of connector.operations) {
+    assert.equal(op.execution.adapter, 'host')
+    assert.equal(op.execution.version, 1)
+    assert.deepEqual(op.resources, ['dav'])
+    assert.equal(op.input.additionalProperties, false)
+    assert.equal(op.output.additionalProperties, false)
+    assert.ok(cases.some(c => c.operation === op.id && c.expect === 'accept'))
+    assert.ok(cases.some(c => c.operation === op.id && c.expect === 'deny'))
+    if (op.execution.capability === 'file') continue
+    assert.equal(op.execution.profile.id, 'webdav')
+    assert.equal(op.connection, 'webdav')
+    assert.deepEqual(op.effects, [op.execution.action === 'refresh' ? 'read' : op.execution.action, 'outbound'])
+    assert.ok(!['endpoint','secret','origin','method','headers','depth','url'].some(k => k in op.input.properties))
+  }
+})
+
+test('Only bounded metadata reaches Chat on reads', () => {
+  const {browse,inspect,capabilities} = operations
+  assert.deepEqual(capabilities.availability, ['view'])
+  assert.equal(browse.input.properties.offset.maximum, 4096)
+  for (const op of [browse,inspect]) {
+    assert.deepEqual(op.availability, ['agent','view'])
+    assert.deepEqual(Object.keys(op.output.properties.items.items.properties).sort(),
+      ['code','detail','etag','kind','modified','name','path','size'])
+  }
+})

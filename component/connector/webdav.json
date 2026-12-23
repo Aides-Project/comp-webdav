@@ -1,0 +1,412 @@
+{
+  "connections": [
+    {
+      "id": "webdav",
+      "origin": "https://webdav.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dav",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "capabilities",
+      "name": "Check server methods",
+      "aliases": [
+        "检测服务器支持的方法"
+      ],
+      "description": "Check methods advertised for this HTTPS root. Permissions still apply.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "methods": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "browse",
+      "name": "Browse WebDAV folder",
+      "aliases": [
+        "浏览 WebDAV 文件夹"
+      ],
+      "description": "One level in the selected root. Use original names separated by / and an empty path for the root. Follow next only as needed.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect WebDAV item",
+      "aliases": [
+        "核对 WebDAV 项目"
+      ],
+      "description": "Read metadata and the exact quoted ETag for one relative path. Check both paths after an uncertain change.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    }
+  ]
+}

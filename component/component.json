@@ -1,12 +1,42 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "webdav",
+  "name": "WebDAV",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Browse a selected WebDAV folder and verify file changes.",
   "license": "MIT",
+  "keywords": [
+    "WebDAV",
+    "Nextcloud",
+    "remote files",
+    "网盘",
+    "远端文件",
+    "文件夹"
+  ],
+  "connectors": [
+    {
+      "id": "webdav",
+      "name": "WebDAV",
+      "entry": "connector/webdav.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "webdav",
+      "name": "Manage WebDAV files",
+      "entry": "skills/webdav/SKILL.md",
+      "requires": [
+        "connector:webdav"
+      ],
+      "aliases": [
+        "浏览 WebDAV 目录",
+        "查找 Nextcloud 文件"
+      ],
+      "examples": [
+        "List the reports in my selected WebDAV folder.",
+        "查看已选网盘中报告的修改时间。"
+      ]
+    }
   ]
 }

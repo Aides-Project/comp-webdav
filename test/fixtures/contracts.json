@@ -1,0 +1,257 @@
+[
+  {
+    "connector": "webdav",
+    "operation": "capabilities",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "methods": "PROPFIND, GET"
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "path": ""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "partial",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "error",
+          "size": -1,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "",
+          "code": 403,
+          "detail": "resourcetype 403"
+        }
+      ],
+      "next": 2
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "offset": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "offset": 4097
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "endpoint": "https://elsewhere.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "depth": "infinity"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "resource": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "authorization": "example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "path": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "secret": "unexpected"
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "secret",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "browse",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "capabilities",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  }
+]
