@@ -132,3 +132,50 @@ test('Refuse old host declarations and a broadened automatic write path',{skip:!
   write('widgets/recent.json',{...widget,dataSources:[{id:'snapshot',operation:'download',input:{path:'report'}}]})
   reject()
 })
+
+test('Resolve every native form action against synthetic rows and reject altered transfers',{skip:!cli},t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'dav-actions-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const list = normal.filelist
+  const source = normal.browse.items[0]
+  const staged = contracts.find(c=>c.operation==='download' && c.output?.file).output.file
+  const context={
+    $data:normal,$result:{file:staged},
+    $state:{...page.state,item:source.path,etag:source.etag,destination:'Archive/'+source.name,
+      handle:list.items[0].handle,name:'copy.txt'}
+  }
+  function resolve(value) {
+    if(typeof value!=='string' || !value.startsWith('$')) return value
+    return value.split('.').reduce((object,k)=>{
+      assert.ok(Object.hasOwn(object,k),value)
+      return object[k]
+    },context)
+  }
+  const requests = [...page.actions,...page.dataSources].map(({operation,input})=>({
+    connector:'webdav',operation,caller:'view',expect:'accept',
+    input:Object.fromEntries(Object.entries(input).map(([key,value])=>[key,resolve(value)]))
+  }))
+  assert.equal(requests.length,14)
+  const select = operation => requests.find(r=>r.operation===operation)
+  assert.equal(select('save').input.directory,list.directory)
+  assert.deepEqual(select('save').input.handle,staged)
+  assert.deepEqual(select('preview').input.handle,staged)
+  const failures=[]
+  function reject(operation,alter){
+    const r=structuredClone(select(operation))
+    alter(r.input)
+    failures.push({...r,expect:'deny'})
+  }
+  for(const op of ['replace','move','copy']) reject(op,input=>delete input.etag)
+  for(const op of ['save','preview']) {
+    reject(op,input=>input.handle.kind='external')
+    reject(op,input=>delete input.handle.digest)
+  }
+  reject('save',input=>delete input.directory)
+  reject('download',input=>input.url='https://other.invalid')
+  reject('upload',input=>input.handle=staged)
+  reject('digest',input=>input.transfer=true)
+  const path=join(tmp,'actions.json')
+  writeFileSync(path,JSON.stringify([...requests,...failures]))
+  assert.equal(run('test','component',path).cases,25)
+})
