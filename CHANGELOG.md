@@ -2,6 +2,7 @@
 
 ## 1.1.0 · Unreleased
 
+- Localize WebDAV statuses, item types and cached snapshot flags in the files View and recent changes Widget.
 - Require Aides 0.8.1. Review existing bindings after upgrading. WebDAV 1.0.0 remains compatible with Aides 0.8.0.
 - Preview a selected, versioned file from WebDAV files or Files → Locations. No save handle, Chat access or scheduled download is granted.
 - Use separately authorized source and destination operations to save a verified copy between locations.

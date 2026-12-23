@@ -229,3 +229,18 @@ test('Deny raw cross-location inputs and attempts to bypass the native copy revi
   writeFileSync(path,JSON.stringify(cases))
   assert.equal(run('test','component',path).cases,24)
 })
+
+test('Native labels cover service states, save results, item kinds and snapshot flags',()=>{
+  const keys=new Set(['ui.bool.true','ui.bool.false'])
+  for(const {output} of connector.operations) {
+    const row=output.properties.items?.items.properties
+    for(const status of [...(output.properties.status?.enum??[]),...(row?.status?.enum??[])])
+      keys.add('ui.status.'+status)
+    for(const kind of row?.kind?.enum??[]) keys.add('ui.kind.'+kind)
+  }
+  for(const key of keys) {
+    assert.ok(en[key]?.trim(),key)
+    assert.ok(zh[key]?.trim(),key)
+    assert.notEqual(en[key],zh[key])
+  }
+})
