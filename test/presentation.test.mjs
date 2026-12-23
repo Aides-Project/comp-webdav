@@ -206,3 +206,26 @@ test('Request a native preview only for the selected row and never stage it for 
   assert.deepEqual(Object.keys(op.output.properties),op.output.required)
   assert.deepEqual(op.output.properties.kind.enum,['staged'])
 })
+
+test('Deny raw cross-location inputs and attempts to bypass the native copy review',{skip:!cli},t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'dav-location-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const file=normal.browse.items[0]
+  const valid={
+    browse:{path:'',offset:0},
+    download:{path:file.path,etag:file.etag},
+    upload:{path:'Archive/'+file.name,handle:normal.filelist.items[0].handle}
+  }
+  const cases=[]
+  for (const [operation,input] of Object.entries(valid)) {
+    const allowed={connector:'webdav',operation,input,caller:'view',expect:'accept'}
+    cases.push(allowed)
+    for (const extra of [{connection:'other'},{resource:'other'},{endpoint:'https://elsewhere.invalid'},
+      {bytes:'AA=='},{overwrite:true},{transfer:true},{destination:'Archive/'+file.name}]) {
+      cases.push({...allowed,input:{...input,...extra},expect:'deny'})
+    }
+  }
+  const path=join(tmp,'copy.json')
+  writeFileSync(path,JSON.stringify(cases))
+  assert.equal(run('test','component',path).cases,24)
+})

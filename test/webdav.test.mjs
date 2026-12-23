@@ -87,3 +87,28 @@ test('No undeclared implicit network use or binary transfers in background jobs'
   assert.deepEqual(connector.operations.filter(op => op.availability.includes('widget')), [snapshot])
   assert.deepEqual(connector.operations.filter(op => op.availability.includes('automation')), [refresh])
 })
+
+test('Keep location reads and new-copy writes separate from same-root copies and replacement', () => {
+  const {browse,download,upload,copy,replace,previewfile} = operations
+  assert.deepEqual(browse.output.properties.status.enum,browse.output.properties.summary.items.properties.status.enum)
+  for (const status of ['empty','partial','unavailable','offline','restricted','rateLimited']) {
+    assert.ok(browse.output.properties.status.enum.includes(status))
+  }
+  assert.deepEqual(browse.input.properties.path,{type:'string',maxLength:2048})
+  assert.deepEqual(download.input.properties.path,previewfile.input.properties.path)
+  assert.deepEqual(upload.input.properties.path,download.input.properties.path)
+  assert.deepEqual(Object.keys(download.input.properties).sort(),['etag','path'])
+  assert.deepEqual(Object.keys(upload.input.properties).sort(),['handle','path'])
+  assert.deepEqual(upload.input.required.slice().sort(),['handle','path'])
+  assert.deepEqual(download.effects,['read','outbound'])
+  assert.deepEqual(upload.effects,['create','outbound'])
+  assert.deepEqual(copy.effects,['create','outbound'])
+  assert.deepEqual(replace.effects,['update','outbound'])
+  for (const op of [download,upload,replace,previewfile]) {
+    assert.deepEqual(op.availability,['view'])
+    assert.equal(op.connection,'webdav')
+    assert.deepEqual(op.resources,['dav'])
+  }
+  assert.ok(!Object.hasOwn(copy.input.properties,'connection'))
+  assert.ok(!Object.hasOwn(copy.input.properties,'resource'))
+})
