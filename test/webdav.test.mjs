@@ -36,3 +36,25 @@ test('Only bounded metadata reaches Chat on reads', () => {
       ['code','detail','etag','kind','modified','name','path','size'])
   }
 })
+
+test('Bytes stay on the host and final save requires a staged descriptor and output directory', () => {
+  const {filelist,digest,preview,save,download,upload} = operations
+  for (const op of [filelist,digest,preview,save,download,upload]) {
+    assert.deepEqual(op.availability, ['view'])
+    if (op.execution.capability === 'file') {
+      assert.equal(op.execution.profile, undefined)
+      assert.equal(op.connection, undefined)
+      assert.ok(!op.effects.includes('outbound'))
+    }
+  }
+  const staged = download.output.properties.file
+  assert.deepEqual(staged.properties.kind.enum, ['staged'])
+  assert.deepEqual(staged, preview.output.properties.file)
+  assert.deepEqual(staged, preview.input.properties.handle)
+  assert.deepEqual(staged, save.input.properties.handle)
+  assert.deepEqual(save.input.properties.directory, filelist.output.properties.directory)
+  assert.deepEqual(upload.input.properties.handle, filelist.output.properties.items.items.properties.handle)
+  assert.deepEqual(upload.output.properties.digest, digest.output.properties.digest)
+  assert.equal(operations.save.execution.action, 'create')
+  assert.ok(!('transfer' in digest.input.properties))
+})

@@ -253,5 +253,645 @@
     "caller": "agent",
     "input": {},
     "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "name": "local.txt",
+          "kind": "external",
+          "mediaType": "text/plain",
+          "size": 22,
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "more": false,
+      "offset": 1,
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "digest",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept",
+    "output": {
+      "name": "local.txt",
+      "kind": "external",
+      "mediaType": "text/plain",
+      "size": 22,
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "file": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "restricted",
+      "source": "WebDAV",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "accept",
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "mediaType": "text/plain",
+      "size": 22,
+      "preview": {},
+      "file": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "accept",
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "copy.txt",
+          "status": "ok",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "source": "WebDAV",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "filelist",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "filelist",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "filelist",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "filelist",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "digest",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "digest",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "digest",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "digest",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "preview",
+    "caller": "widget",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "preview",
+    "caller": "automation",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "preview",
+    "caller": "script",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "save",
+    "caller": "script",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "digest",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "handle": {
+        "name": "local.txt",
+        "kind": "external",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "/tmp/file.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "file": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "bytes": "not allowed"
+      }
+    }
   }
 ]
