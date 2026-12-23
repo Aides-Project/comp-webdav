@@ -1,0 +1,81 @@
+{
+  "browse": {
+    "status": "partial",
+    "source": "WebDAV · Reports",
+    "path": "",
+    "asOf": "2026-12-21T12:00:00Z",
+    "items": [
+      {
+        "name": "归档",
+        "path": "归档",
+        "kind": "folder",
+        "size": -1,
+        "modified": "2026-12-21T12:00:00Z",
+        "etag": "",
+        "code": 200,
+        "detail": ""
+      },
+      {
+        "name": "Restricted",
+        "path": "Restricted",
+        "kind": "error",
+        "size": -1,
+        "modified": "2026-12-21T12:00:00Z",
+        "etag": "",
+        "code": 403,
+        "detail": "resourcetype 403"
+      }
+    ],
+    "summary": [
+      {
+        "status": "partial",
+        "source": "WebDAV · Reports",
+        "path": "",
+        "asOf": "2026-12-21T12:00:00Z"
+      }
+    ]
+  },
+  "snapshot": {
+    "status": "ok",
+    "source": "WebDAV · Reports",
+    "path": "",
+    "asOf": "2026-12-21T12:00:00Z",
+    "items": [
+      {
+        "name": "图 100%.txt",
+        "path": "图 100%.txt",
+        "kind": "file",
+        "size": 22,
+        "modified": "2026-12-21T12:00:00Z",
+        "etag": "\"version-1\"",
+        "code": 200,
+        "detail": ""
+      },
+      {
+        "name": "归档",
+        "path": "归档",
+        "kind": "folder",
+        "size": -1,
+        "modified": "2026-12-21T12:00:00Z",
+        "etag": "",
+        "code": 200,
+        "detail": ""
+      }
+    ],
+    "stale": true
+  },
+  "filelist": {
+    "items": [
+      {
+        "name": "local.txt",
+        "kind": "external",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "more": false,
+    "offset": 1,
+    "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

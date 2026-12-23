@@ -43,5 +43,25 @@
         "请把报告复制到归档目录，保留原件。"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "files",
+      "name": "WebDAV files",
+      "entry": "views/files.json",
+      "requires": [
+        "connector:webdav"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "recent",
+      "name": "Recent WebDAV files",
+      "entry": "widgets/recent.json",
+      "requires": [
+        "connector:webdav"
+      ]
+    }
   ]
 }

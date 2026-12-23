@@ -106,6 +106,63 @@
           },
           "methods": {
             "type": "string"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -220,6 +277,33 @@
                 },
                 "detail": {
                   "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "required": [
@@ -243,6 +327,63 @@
           "next": {
             "type": "integer",
             "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -375,6 +516,63 @@
           "retryAfter": {
             "type": "integer",
             "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -459,6 +657,13 @@
                   "type": "string",
                   "minLength": 64,
                   "maxLength": 64
+                },
+                "more": {
+                  "type": "boolean"
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "required": [
@@ -729,6 +934,63 @@
               "digest"
             ],
             "additionalProperties": false
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -1159,6 +1421,63 @@
             "type": "string",
             "minLength": 64,
             "maxLength": 64
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -1308,6 +1627,63 @@
             "type": "string",
             "minLength": 64,
             "maxLength": 64
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -1440,6 +1816,63 @@
           "retryAfter": {
             "type": "integer",
             "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -1584,6 +2017,63 @@
           "retryAfter": {
             "type": "integer",
             "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -1728,6 +2218,63 @@
           "retryAfter": {
             "type": "integer",
             "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
           }
         },
         "required": [
@@ -1758,6 +2305,336 @@
       "connection": "webdav",
       "effects": [
         "update",
+        "outbound"
+      ]
+    },
+    {
+      "id": "refresh",
+      "name": "Refresh recent WebDAV files",
+      "aliases": [
+        "刷新最近更改的 WebDAV 文件"
+      ],
+      "description": "Read one level under the selected root on a separately authorized schedule.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "sync",
+        "action": "refresh",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "name": "Show cached changes",
+      "aliases": [
+        "查看最近更改快照"
+      ],
+      "description": "Show up to eight recent entries in the selected root. Check freshness and the last successful refresh.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "stale": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items",
+          "stale"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "read",
         "outbound"
       ]
     }

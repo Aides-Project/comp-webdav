@@ -1,0 +1,32 @@
+{
+  "browse": {
+    "status": "rateLimited",
+    "source": "WebDAV · Reports",
+    "path": "",
+    "asOf": "2026-12-21T12:00:00Z",
+    "items": [],
+    "retryAfter": 17,
+    "summary": [
+      {
+        "status": "rateLimited",
+        "source": "WebDAV · Reports",
+        "path": "",
+        "asOf": "2026-12-21T12:00:00Z",
+        "retryAfter": 17
+      }
+    ]
+  },
+  "snapshot": {
+    "status": "unavailable",
+    "source": "WebDAV · Reports",
+    "path": "",
+    "asOf": "",
+    "items": [],
+    "stale": true
+  },
+  "filelist": {
+    "items": [],
+    "offset": 0,
+    "more": false
+  }
+}

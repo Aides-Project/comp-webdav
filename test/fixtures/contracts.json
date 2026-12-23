@@ -1302,5 +1302,335 @@
       "etag": "\"version-1\""
     },
     "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "stale": false
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "unavailable",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "",
+      "items": [],
+      "stale": true
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "stale": false
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "unavailable",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "",
+      "items": [],
+      "stale": true
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "refresh",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "refresh",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "refresh",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "refresh",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "path": "outside"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "stale": true
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "capabilities",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "methods": "PROPFIND, GET",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "WebDAV",
+          "path": "",
+          "asOf": "2026-12-21T12:00:00Z",
+          "methods": "PROPFIND, GET"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "webdav",
+    "operation": "capabilities",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "WebDAV",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "methods": "PROPFIND, GET",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "WebDAV",
+          "path": "",
+          "asOf": "",
+          "credential": "forbidden"
+        }
+      ]
+    }
   }
 ]

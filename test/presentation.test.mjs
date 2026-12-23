@@ -1,0 +1,134 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {cpSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import connector from '../component/connector/webdav.json' with {type:'json'}
+import page from '../component/views/files.json' with {type:'json'}
+import widget from '../component/widgets/recent.json' with {type:'json'}
+import en from '../component/locales/en.json' with {type:'json'}
+import zh from '../component/locales/zh-Hans.json' with {type:'json'}
+import contracts from './fixtures/contracts.json' with {type:'json'}
+import normal from './fixtures/normal.json' with {type:'json'}
+import degraded from './fixtures/degraded.json' with {type:'json'}
+import access from './fixtures/access.json' with {type:'json'}
+
+const controls = nodes => nodes.flatMap(n=>[n,...controls(n.children ?? [])])
+const actions = Object.fromEntries(page.actions.map(a=>[a.operation,a.input]))
+const data = Object.fromEntries(page.dataSources.map(a=>[a.operation,a.input]))
+const nodes = controls(page.layout)
+const cli = process.env.AIDES_COMPONENT_CLI
+function run(...args) {
+  return JSON.parse(execFileSync(process.execPath,[cli,...args,'--json'],{encoding:'utf8'}))
+}
+
+test('Every View operation has an explicit control or is a bounded list',()=>{
+  assert.deepEqual(data, {
+    browse:{path:'$state.path',offset:'$state.offset'},filelist:{offset:'$state.localOffset',limit:200}
+  })
+  const expected = connector.operations.filter(op=>op.availability.includes('view')).map(op=>op.id)
+  assert.deepEqual([...Object.keys(actions),...Object.keys(data)].sort(),expected.sort())
+  assert.deepEqual(nodes.filter(n=>n.type==='button').map(n=>n.action).sort(),Object.keys(actions).sort())
+  for (const id of ['path','item','etag','destination','offset','localOffset','handle','page','name']) {
+    assert.ok(nodes.some(n=>n.id===id))
+    assert.ok(Object.hasOwn(page.state,id))
+  }
+  assert.equal(page.state.path,'')
+  assert.equal(page.state.offset,0)
+  assert.equal(page.state.page,1)
+  assert.deepEqual(actions.download,{path:'$state.item',etag:'$state.etag'})
+  assert.deepEqual(actions.preview,{handle:'$result.file',page:'$state.page'})
+  assert.deepEqual(actions.save,{directory:'$data.filelist.directory',name:'$state.name',handle:'$result.file'})
+  assert.deepEqual(actions.replace,{path:'$state.item',etag:'$state.etag',handle:'$state.handle'})
+  assert.deepEqual(actions.upload,{path:'$state.item',handle:'$state.handle'})
+  for(const id of ['copy','move']) assert.deepEqual(actions[id],{...actions.download,destination:'$state.destination'})
+})
+
+test('View renders service summaries independently of rows, including empty and unavailable results',()=>{
+  const results = nodes.filter(n=>n.type==='result' && n.itemsKey==='summary')
+  for(const op of connector.operations.filter(op=>op.execution.capability==='service' && op.id in actions)) {
+    const fields = results.find(n=>n.action===op.id).fields
+    for (const key of ['source','path','status','asOf','retryAfter']) assert.ok(fields.includes(key))
+    assert.ok(!['file','handle','preview'].some(k=>fields.includes(k)))
+    if (op.id==='capabilities') assert.ok(fields.includes('methods'))
+    if (['upload','replace'].includes(op.id)) assert.ok(fields.includes('digest'))
+  }
+  assert.deepEqual(widget.dataSources.map(x=>x.operation),['snapshot'])
+  assert.deepEqual(widget.actions,[])
+  const keys = controls(widget.layout).flatMap(n=>n.fields??[])
+  for (const key of ['source','asOf','status','stale','modified']) assert.ok(keys.includes(key))
+  assert.deepEqual(widget.dataSources[0].input,{})
+  assert.equal(widget.target,'files')
+})
+
+test('Both native surfaces are fully localized with identical stable keys and accessible titles',()=>{
+  assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort())
+  for (const surface of [page,widget]) {
+    assert.equal(surface.presentationVersion,4)
+    assert.ok(surface.accessibility)
+    for (const item of [surface,...controls(surface.layout),...surface.actions,...surface.dataSources]) {
+      for (const text of [item.title,item.text,item.name,item.accessibility,...Object.values(item.columns??{}).map(c=>c.label)]) {
+        if (!text) continue
+        assert.match(text,/^@l10n:/)
+        for(const messages of [en,zh]) assert.ok(messages[text.slice(6)]?.trim().length>0)
+      }
+    }
+  }
+})
+
+test('View and Widget fixtures conform to each operation and keep protocol errors visible',{skip:!cli},t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'dav-cases-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  assert.equal(degraded.browse.items[1].code,403)
+  assert.equal(degraded.snapshot.stale,true)
+  assert.equal(access.browse.retryAfter,17)
+  assert.equal(access.snapshot.status,'unavailable')
+  const examples=[normal,degraded,access].flatMap(data=>Object.entries(data).map(([operation,output])=>({
+    connector:'webdav',operation,caller:operation==='snapshot'?'widget':'view',input:{},output,expect:'accept'
+  })))
+  const cases=join(tmp,'fixtures.json')
+  writeFileSync(cases,JSON.stringify([...contracts,...examples]))
+  assert.equal(run('test','component',cases).cases,contracts.length+9)
+})
+
+test('Discover a partial language and verify an isolated archive without starter files',{skip:!cli},t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'dav-language-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const copy=join(tmp,'component')
+  cpSync(new URL('../component/',import.meta.url),copy,{recursive:true})
+  const info=run('locales',copy).locales
+  assert.deepEqual(info.unused,[])
+  assert.deepEqual(info.coverage['zh-Hans'].missing,[])
+  writeFileSync(join(copy,'locales','fr.json'),JSON.stringify({'view.files.name':'Fichiers WebDAV'}))
+  const third=run('locales',copy).locales.coverage.fr
+  assert.equal(third.translated,1)
+  assert.ok(third.missing.includes('widget.recent.name'))
+  const pkg=run('package',copy,tmp)
+  const archive=join(tmp,pkg.filename)
+  assert.equal(run('verify',archive,archive+'.sha256').sha256,pkg.sha256)
+  assert.deepEqual(run('validate',copy).files.sort(),[
+    'component.json','connector/webdav.json','locales/en.json','locales/fr.json','locales/zh-Hans.json',
+    'skills/webdav/SKILL.md','views/files.json','widgets/recent.json'
+  ])
+})
+
+test('Refuse old host declarations and a broadened automatic write path',{skip:!cli},t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'dav-compatibility-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const copy=join(tmp,'component')
+  cpSync(new URL('../component/',import.meta.url),copy,{recursive:true})
+  const write=(path,value)=>writeFileSync(join(copy,path),JSON.stringify(value))
+  const reject=()=>assert.throws(()=>execFileSync(process.execPath,[cli,'validate',copy],
+    {stdio:'pipe'}),error=>error.status===1 && error.stderr.toString().includes('"ok": false'))
+  const manifest=run('inspect',copy).manifest
+  write('component.json',{...manifest,minAidesVersion:'0.7.999'})
+  reject()
+  write('component.json',manifest)
+  write('views/files.json',{...page,dataSources:[...page.dataSources,
+    {id:'retry',operation:'mkdir',input:{path:'folder'}}]})
+  reject()
+  write('views/files.json',page)
+  write('widgets/recent.json',{...widget,dataSources:[{id:'snapshot',operation:'download',input:{path:'report'}}]})
+  reject()
+})

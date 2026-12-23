@@ -32,7 +32,7 @@ test('Only bounded metadata reaches Chat on reads', () => {
   assert.equal(browse.input.properties.offset.maximum, 4096)
   for (const op of [browse,inspect]) {
     assert.deepEqual(op.availability, ['agent','view'])
-    assert.deepEqual(Object.keys(op.output.properties.items.items.properties).sort(),
+    assert.deepEqual(op.output.properties.items.items.required.slice().sort(),
       ['code','detail','etag','kind','modified','name','path','size'])
   }
 })
@@ -74,4 +74,16 @@ test('Separate create and replace, require source version for every file change'
   assert.deepEqual(connector.operations.filter(op=>op.availability.includes('agent')).map(op=>op.id).sort(),
     ['browse','copy','inspect','mkdir','move'])
   assert.ok(!connector.operations.some(op=>op.effects.includes('delete')))
+})
+
+test('No undeclared implicit network use or binary transfers in background jobs', () => {
+  const {refresh,snapshot} = operations
+  assert.deepEqual(refresh.availability, ['automation'])
+  assert.equal(refresh.execution.capability, 'sync')
+  assert.deepEqual(refresh.input.properties, {})
+  assert.deepEqual(snapshot.availability, ['view','widget'])
+  assert.equal(snapshot.output.properties.items.maxItems, 8)
+  assert.ok(snapshot.output.required.includes('stale'))
+  assert.deepEqual(connector.operations.filter(op => op.availability.includes('widget')), [snapshot])
+  assert.deepEqual(connector.operations.filter(op => op.availability.includes('automation')), [refresh])
 })

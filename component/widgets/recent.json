@@ -1,0 +1,137 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.recent.name",
+  "accessibility": "@l10n:widget.recent.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "snapshot",
+      "operation": "snapshot",
+      "name": "@l10n:action.snapshot",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:hint.scope"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "source": "snapshot",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "source": "snapshot",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "snapshot",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.stale"
+        },
+        {
+          "type": "text",
+          "source": "snapshot",
+          "fields": [
+            "stale"
+          ],
+          "columns": {
+            "stale": {
+              "label": "@l10n:field.stale"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "snapshot",
+      "title": "@l10n:changes",
+      "fields": [
+        "name",
+        "modified",
+        "kind"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "modified": {
+          "label": "@l10n:field.modified",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "kind": {
+          "label": "@l10n:field.kind"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint.snapshot"
+    }
+  ],
+  "target": "files"
+}
