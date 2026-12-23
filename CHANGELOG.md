@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.0.0 · Unreleased
+## 1.1.0 · Unreleased
+
+- Require Aides 0.8.1. Review existing bindings after upgrading. WebDAV 1.0.0 remains compatible with Aides 0.8.0.
+- Preview a selected, versioned file from WebDAV files or Files → Locations. No save handle, Chat access or scheduled download is granted.
+- Use separately authorized source and destination operations to save a verified copy between locations.
+- Distinguish offline folders from empty and partial listings. Update English and Simplified Chinese recovery guidance and narrow layouts.
+
+## 1.0.0
 
 - Add scoped WebDAV capability discovery, single-level browsing and item inspection with explicit Chat grants. No database migration.
 - Add host-mediated upload, download, SHA-256 checks, temporary preview and new-file save without granting Chat file access.
