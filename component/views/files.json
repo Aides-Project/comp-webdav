@@ -14,7 +14,8 @@
     "name": "",
     "localOffset": 0,
     "page": 1,
-    "advanced": false
+    "advanced": false,
+    "previewPage": 1
   },
   "dataSources": [
     {
@@ -138,6 +139,16 @@
         "destination": "$state.destination",
         "path": "$state.item",
         "etag": "$state.etag"
+      }
+    },
+    {
+      "id": "previewfile",
+      "operation": "previewfile",
+      "name": "@l10n:action.previewfile",
+      "input": {
+        "path": "$row.path",
+        "etag": "$row.etag",
+        "page": "$state.previewPage"
       }
     }
   ],
@@ -265,7 +276,41 @@
           "label": "@l10n:field.detail",
           "detail": true
         }
-      }
+      },
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:hint.previewfile"
+        },
+        {
+          "type": "number",
+          "id": "previewPage",
+          "title": "@l10n:input.page",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.previewfile",
+          "action": "previewfile"
+        },
+        {
+          "type": "result",
+          "action": "previewfile",
+          "fields": [
+            "name",
+            "size"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "size": {
+              "label": "@l10n:field.size"
+            }
+          }
+        }
+      ]
     },
     {
       "type": "row",

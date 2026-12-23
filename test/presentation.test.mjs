@@ -49,6 +49,7 @@ test('Every View operation has an explicit control or is a bounded list',()=>{
 test('View renders service summaries independently of rows, including empty and unavailable results',()=>{
   const results = nodes.filter(n=>n.type==='result' && n.itemsKey==='summary')
   for(const op of connector.operations.filter(op=>op.execution.capability==='service' && op.id in actions)) {
+    if (op.id==='previewfile') continue // Native preview has no remote status row.
     const fields = results.find(n=>n.action===op.id).fields
     for (const key of ['source','path','status','asOf','retryAfter']) assert.ok(fields.includes(key))
     assert.ok(!['file','handle','preview'].some(k=>fields.includes(k)))
@@ -146,7 +147,7 @@ test('Resolve every native form action against synthetic rows and reject altered
   const source = normal.browse.items[0]
   const staged = contracts.find(c=>c.operation==='download' && c.output?.file).output.file
   const context={
-    $data:normal,$result:{file:staged},
+    $data:normal,$result:{file:staged},$row:source,
     $state:{...page.state,item:source.path,etag:source.etag,destination:'Archive/'+source.name,
       handle:list.items[0].handle,name:'copy.txt'}
   }
@@ -161,7 +162,7 @@ test('Resolve every native form action against synthetic rows and reject altered
     connector:'webdav',operation,caller:'view',expect:'accept',
     input:Object.fromEntries(Object.entries(input).map(([key,value])=>[key,resolve(value)]))
   }))
-  assert.equal(requests.length,14)
+  assert.equal(requests.length,15)
   const select = operation => requests.find(r=>r.operation===operation)
   assert.equal(select('save').input.directory,list.directory)
   assert.deepEqual(select('save').input.handle,staged)
@@ -172,7 +173,7 @@ test('Resolve every native form action against synthetic rows and reject altered
     alter(r.input)
     failures.push({...r,expect:'deny'})
   }
-  for(const op of ['replace','move','copy']) reject(op,input=>delete input.etag)
+  for(const op of ['replace','move','copy','previewfile']) reject(op,input=>delete input.etag)
   for(const op of ['save','preview']) {
     reject(op,input=>input.handle.kind='external')
     reject(op,input=>delete input.handle.digest)
@@ -183,5 +184,25 @@ test('Resolve every native form action against synthetic rows and reject altered
   reject('digest',input=>input.transfer=true)
   const path=join(tmp,'actions.json')
   writeFileSync(path,JSON.stringify([...requests,...failures]))
-  assert.equal(run('test','component',path).cases,25)
+  assert.equal(run('test','component',path).cases,27)
+})
+
+test('Request a native preview only for the selected row and never stage it for save',()=>{
+  assert.deepEqual(actions.previewfile,{path:'$row.path',etag:'$row.etag',page:'$state.previewPage'})
+  assert.equal(page.state.previewPage,1)
+  const rows=nodes.find(n=>n.source==='browse' && n.type==='list')
+  const preview=rows.children.filter(n=>n.action==='previewfile')
+  assert.deepEqual(preview.map(n=>n.type),['button','result'])
+  assert.deepEqual(preview[1].fields,['name','size'])
+  assert.ok(rows.children.some(n=>n.id==='previewPage' && n.integer && n.required))
+  assert.equal(actions.save.handle,'$result.file')
+  const op=connector.operations.find(op=>op.id==='previewfile')
+  assert.deepEqual(op.availability,['view'])
+  assert.deepEqual(op.execution,{adapter:'host',capability:'service',action:'read',version:1,profile:{id:'webdav'}})
+  assert.deepEqual(op.input.required,['path','etag'])
+  assert.deepEqual(op.input.properties.etag,{type:'string',minLength:2,maxLength:512})
+  assert.deepEqual(op.input.properties.page,{type:'integer',minimum:1,maximum:500})
+  assert.deepEqual(op.output.required,['name','kind','size','mediaType','preview'])
+  assert.deepEqual(Object.keys(op.output.properties),op.output.required)
+  assert.deepEqual(op.output.properties.kind.enum,['staged'])
 })

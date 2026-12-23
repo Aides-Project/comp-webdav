@@ -2639,6 +2639,94 @@
         "read",
         "outbound"
       ]
+    },
+    {
+      "id": "previewfile",
+      "name": "Preview selected WebDAV file",
+      "aliases": [
+        "预览所选 WebDAV 文件"
+      ],
+      "description": "Request a native preview of this version only. Requires a strong quoted ETag and a known size. No local save.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "path",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "staged"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "size",
+          "mediaType",
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "webdav"
+        }
+      },
+      "connection": "webdav",
+      "effects": [
+        "read",
+        "outbound"
+      ]
     }
   ]
 }

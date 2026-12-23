@@ -61,12 +61,14 @@
   "hint.replace": "Without a strong ETag, upload to a new path.",
   "group.upload": "Upload a local file",
   "input.destination": "New full relative path, including the name",
-  "hint.target": "Enter a new path. Rename in the same folder.",
+  "hint.target": "Use a new path in this root. To copy between locations, use Files and review both ends.",
   "group.organize": "Organize inside this root",
   "hint.reconcile": "After a conflict or 412, reload and inspect again. If a reply is lost, check both paths and the receipt. Do not retry automatically.",
   "input.advanced": "Server, local paging and recent changes",
   "input.localOffset": "Local offset · reload to apply",
   "hint.scope": "Selected root · last eight changes at this level",
   "changes": "Last modified",
-  "hint.snapshot": "A stale or unavailable snapshot cannot confirm current files. Check the connection in Accounts and allow scheduled network refresh separately. Partial means some dates are missing."
+  "hint.snapshot": "A stale or unavailable snapshot cannot confirm current files. Check the connection in Accounts and allow scheduled network refresh separately. Partial means some dates are missing.",
+  "action.previewfile": "Preview selected file",
+  "hint.previewfile": "Preview reads the selected version without saving a copy. A strong ETag and known size are required. If the file changed, reload and select it again."
 }

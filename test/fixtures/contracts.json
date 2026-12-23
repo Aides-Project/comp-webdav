@@ -1632,5 +1632,237 @@
         }
       ]
     }
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": {
+        "kind": "text",
+        "text": "Sample"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "Report.pdf",
+      "etag": "\"version-1\"",
+      "page": 500
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "agent",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "widget",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "automation",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "script",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "*"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "page": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "url": "https://other.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "resource": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": {
+        "kind": "text",
+        "text": "Sample"
+      },
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "external",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": {
+        "kind": "text",
+        "text": "Sample"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "webdav",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": null
+    },
+    "expect": "deny"
   }
 ]
