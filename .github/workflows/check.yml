@@ -4,4 +4,4 @@ permissions:
   contents: read
 jobs:
   component:
-    uses: Aides-Project/components/.github/workflows/check.yml@f1d1bbafa0307138d68067121f5e02eb0ff8376d
+    uses: Aides-Project/components/.github/workflows/check.yml@828107a216a45b46ed651277db66817246dd186d
