@@ -13,6 +13,7 @@ import contracts from './fixtures/contracts.json' with {type:'json'}
 import normal from './fixtures/normal.json' with {type:'json'}
 import degraded from './fixtures/degraded.json' with {type:'json'}
 import offline from './fixtures/offline.json' with {type:'json'}
+import restricted from './fixtures/restricted.json' with {type:'json'}
 import access from './fixtures/access.json' with {type:'json'}
 
 const controls = nodes => nodes.flatMap(n=>[n,...controls(n.children ?? [])])
@@ -90,13 +91,17 @@ test('View and Widget fixtures conform to each operation and keep protocol error
   assert.equal(offline.browse.summary[0].status,'offline')
   assert.deepEqual(offline.browse.items,[])
   assert.deepEqual(offline.browse.summary[0].path,offline.browse.path)
-  const examples=[normal,degraded,access,offline].flatMap(data=>Object.entries(data).map(([operation,output])=>({
+  assert.equal(restricted.browse.status,'restricted')
+  assert.equal(restricted.browse.path,'')
+  assert.equal(restricted.browse.summary[0].status,restricted.browse.status)
+  assert.deepEqual(restricted.browse.items,[])
+  const examples=[normal,degraded,access,offline,restricted].flatMap(data=>Object.entries(data).map(([operation,output])=>({
     connector:'webdav',operation,caller:operation==='snapshot'?'widget':'view',
     input:operation==='browse'?{path:output.path}:{},output,expect:'accept'
   })))
   const cases=join(tmp,'fixtures.json')
   writeFileSync(cases,JSON.stringify([...contracts,...examples]))
-  assert.equal(run('test','component',cases).cases,contracts.length+10)
+  assert.equal(run('test','component',cases).cases,contracts.length+11)
 })
 
 test('Discover a partial language and verify an isolated archive without starter files',{skip:!cli},t=>{
@@ -243,4 +248,51 @@ test('Native labels cover service states, save results, item kinds and snapshot 
     assert.ok(zh[key]?.trim(),key)
     assert.notEqual(en[key],zh[key])
   }
+})
+
+test('The folder and the read-only snapshot have distinct recovery paths in both languages',()=>{
+  const message = (copy,ref)=>copy[ref.slice('@l10n:'.length)]
+  for (const field of ['emptyState','errorState']) {
+    assert.notEqual(page[field],widget[field])
+    for (const surface of [page,widget]) {
+      assert.match(surface[field],/^@l10n:/)
+      assert.ok(message(en,surface[field])?.trim())
+      assert.match(message(zh,surface[field]),/\p{Script=Han}/u)
+    }
+  }
+  const root = nodes.find(n=>n.text==='@l10n:hint.root')
+  const states = nodes.find(n=>n.text==='@l10n:hint.states')
+  assert.ok(root && states)
+  for (const copy of [en,zh]) {
+    assert.match(message(copy,root.text),/HTTPS/)
+    assert.match(message(copy,states.text),/Accounts|账户/)
+    assert.match(message(copy,page.errorState),/Area|领域/)
+    const recovery = message(copy,widget.errorState)
+    assert.match(recovery,/network|联网/)
+    assert.match(recovery,/refresh|刷新/)
+    assert.doesNotMatch(recovery,/offset|receipt|local file|回执|起始位置|本机文件/i)
+  }
+})
+
+test('Every caller leaves WebDAV credentials, root and account selection to the host',{skip:!cli},t=>{
+  const tmp=mkdtempSync(join(tmpdir(),'dav-account-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const cases=[]
+  for (const {id,availability} of connector.operations) {
+    const {input} = contracts.find(c=>c.operation===id && c.expect==='accept')
+    for (const caller of availability) {
+      const valid={connector:'webdav',operation:id,input,caller,expect:'accept'}
+      cases.push(valid)
+      for (const [field,value] of Object.entries({
+        account:'other',subject:'other',secret:'synthetic',connection:'other',resource:'other',
+        endpoint:'https://elsewhere.invalid/',origin:'https://elsewhere.invalid/',root:'/other/',
+        privateNetwork:true,scopes:['dav.read'],headers:{},method:'GET'
+      })) {
+        cases.push({...valid,input:{...input,[field]:value},expect:'deny'})
+      }
+    }
+  }
+  const path=join(tmp,'credentials.json')
+  writeFileSync(path,JSON.stringify(cases))
+  assert.equal(run('test','component',path).cases,cases.length)
 })

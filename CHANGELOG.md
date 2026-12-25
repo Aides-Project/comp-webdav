@@ -2,6 +2,7 @@
 
 ## 1.1.0 · Unreleased
 
+- Explain per-folder HTTPS connections, manual access checks and recovery in Chat and the Files view. Give the recent-files widget its own empty and error guidance in English and Simplified Chinese.
 - Localize WebDAV statuses, item types and cached snapshot flags in the files View and recent changes Widget.
 - Require Aides 0.8.1. Review existing bindings after upgrading. WebDAV 1.0.0 remains compatible with Aides 0.8.0.
 - Preview a selected, versioned file from WebDAV files or Files → Locations. No save handle, Chat access or scheduled download is granted.

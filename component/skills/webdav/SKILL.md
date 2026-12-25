@@ -9,6 +9,14 @@ ask the user to select it. Never infer the account from a name. Do not ask
 for credentials, endpoints, host paths or file contents. Stop on denial or
 revocation. Model access needs its own grant for local or cloud use.
 
+For setup, direct the user to Settings → Accounts. Each HTTPS folder uses
+a separate connection. The user enters a dedicated app password only in
+the native form and tests the selected root there. Private network access
+needs explicit consent. A successful root check does not prove write access.
+On restricted access, have the user check this connection and the Area
+binding. Never suggest broadening permissions or using a different account.
+If a credential was rotated, ask the user to review the binding again.
+
 For “Which reports changed yesterday?” use browse for the relevant folder,
 one level at a time. Supply an empty path for the selected root. Preserve the
 original spelling, spaces, Unicode and literal percent signs. Do not encode

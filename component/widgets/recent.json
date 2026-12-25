@@ -2,8 +2,8 @@
   "presentationVersion": 4,
   "title": "@l10n:widget.recent.name",
   "accessibility": "@l10n:widget.recent.name",
-  "emptyState": "@l10n:empty",
-  "errorState": "@l10n:error",
+  "emptyState": "@l10n:snapshot.empty",
+  "errorState": "@l10n:snapshot.error",
   "state": {},
   "dataSources": [
     {
