@@ -1,15 +1,28 @@
 # Changelog
 
-## 1.1.0 · Unreleased
+## Unreleased
 
-- Explain per-folder HTTPS connections, manual access checks and recovery in Chat and the Files view. Give the recent-files widget its own empty and error guidance in English and Simplified Chinese.
-- Localize WebDAV statuses, item types and cached snapshot flags in the files View and recent changes Widget.
-- Require Aides 0.8.1. Review existing bindings after upgrading. WebDAV 1.0.0 remains compatible with Aides 0.8.0.
-- Preview a selected, versioned file from WebDAV files or Files → Locations. No save handle, Chat access or scheduled download is granted.
-- Use separately authorized source and destination operations to save a verified copy between locations.
-- Distinguish offline folders from empty and partial listings. Update English and Simplified Chinese recovery guidance and narrow layouts.
+Planned for WebDAV 1.1.0.
+
+### Added
+
+- Preview a selected version of a file in WebDAV files or Files → Locations. The preview grants no save handle, Chat access or scheduled download.
+- Save a verified copy between locations with separate permissions for the source and destination.
+
+### Improved
+
+- Explain per-folder HTTPS connections, manual access checks and recovery in Chat and the Files view.
+- Show distinct guidance for empty and failed refreshes in the recent-files widget in English and Simplified Chinese.
+- Localize WebDAV statuses, item types and cached snapshot indicators in the Files view and recent-files widget.
+- Distinguish offline folders from empty and partial listings. Improve English and Simplified Chinese recovery guidance and narrow layouts.
+
+### Upgrade
+
+- Review existing bindings after upgrading. Enable selected-file previews only where needed and review scheduled refreshes separately. WebDAV 1.0.0 remains compatible with Aides 0.8.0.
 
 ## 1.0.0
+
+### Added
 
 - Add scoped WebDAV capability discovery, single-level browsing and item inspection with explicit Chat grants. No database migration.
 - Add host-mediated upload, download, SHA-256 checks, temporary preview and new-file save without granting Chat file access.

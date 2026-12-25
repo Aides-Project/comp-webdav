@@ -1,32 +1,98 @@
 # WebDAV for Aides
 
-Use a WebDAV or Nextcloud folder over HTTPS. WebDAV 1.1.0 requires Aides 0.8.1 or later with matching host v1 support. Install in production only via the signed official catalog. Development ZIPs belong in isolated debug workspaces.
+## Overview
 
-## Connect a folder
+Browse a WebDAV or Nextcloud folder in Aides. Use Chat to find a report by
+name or modification time, then open **WebDAV files** to review the file or
+save a copy. The workspace host handles credentials and transfers. The WebDAV
+Skill can read authorized metadata but cannot fetch file contents.
+
+## Features
+
+- Browse one folder at a time and inspect individual files.
+- Download a temporary copy, preview it and save it under a new local name.
+- Upload a new file or separately approve replacement of a specific version.
+  The host verifies uploads by comparing SHA-256 digests.
+- Create a folder, copy a file, or move or rename a file within the selected
+  root. These actions cannot overwrite another file.
+- See up to eight recent items in a widget after a separately authorized refresh.
+
+The connector does not delete files, process whole trees or change sharing.
+Direct previews and copies between locations are in development for 1.1.0.
+WebDAV 1.0.0 uses temporary downloads for previews and keeps copies in one root.
+
+## Getting started
+
+Install WebDAV through the official signed Aides catalog. GitHub Releases
+provide change notes only.
 
 1. On your server, limit a dedicated user to the intended folder. Create a revocable app password. WebDAV uses a manual connection and needs no developer registration. Enable the component in the intended Area.
-2. In Settings → Accounts, create a distinct connection for each HTTPS folder. Choose a name that identifies the folder. Enter the WebDAV username without a colon and the full folder URL, for example `https://dav.example:8443/remote.php/dav/files/test/Work%20Space/`. Encode spaces as `%20` in the URL. Omit credentials, query parameters and fragments. Use the final URL with a valid TLS certificate. The host refuses redirects.
+2. In **Settings → Accounts**, create a distinct connection for each HTTPS folder. Choose a name that identifies the folder. Enter the WebDAV username without a colon and the full folder URL, for example `https://dav.example:8443/remote.php/dav/files/test/Work%20Space/`. Encode spaces as `%20` in the URL. Omit credentials, query parameters and fragments. Use the final URL with a valid TLS certificate. The host refuses redirects.
 3. Leave private networking off for public servers. Enable it only for a trusted private endpoint reachable by the workspace host. Check the username, root and network setting **before** entering the app password in the native password field. The workspace host holds the credential. Keep it out of Chat, URLs and file paths. The manifest origin is a placeholder.
-4. Start with **Browse the selected folder** (`dav.list`). Test the connection in Accounts. The host checks only that the exact root is a collection with a depth-zero PROPFIND. A public folder may allow this anonymously. Success alone cannot establish the account identity, permission to list children or permission to write.
+4. Start with **Browse the selected folder** (`dav.list`). Where available, test the connection in Accounts. The host checks only that the exact root is a collection with a depth-zero PROPFIND. A public folder may allow this anonymously. Success alone cannot establish the account identity, permission to list children or permission to write.
 5. In the Area, select that connection, the resource `dav` and only the operations needed. Bind the Files view and browse one folder to confirm the expected contents. Inside the view, use unencoded relative paths like `报告/图 100%.txt`. A blank folder path means the selected root. Avoid URLs, ambiguous percent escapes, dot segments and leading or trailing slashes.
-6. For Chat, also grant `dav.agent` and the intended `dav.local` or `dav.cloud` destination. Cloud use needs separate approval. A local reviewer on a cloud request also needs local permission. Select the connection and Skill explicitly, then ask “Which files in Reports changed yesterday?” The model can see authorized names and metadata, which can be sensitive. The WebDAV Skill cannot fetch file contents.
+
+On earlier hosts without Accounts, register each folder as a separate
+WebDAV account on the workspace host.
+
+### Connection problems
 
 If the connection test is rejected, check the exact username and the dedicated app password at the server. Replace a revoked password in Accounts for the same user and folder. Changing the user or root requires a new connection. For an unreachable server, check the host’s network, HTTPS certificate, port and folder address.
 
-If two roots have the same name, check the connection and selected root in Files → Locations before working. The same username on two servers cannot authorize access to either root by itself. A paused or expired connection needs attention in Accounts. Resume it or reconnect to the intended root, then review the Area binding again. Never switch to a different root to work around a failed request.
+If two roots have the same name, check the connection and selected root before working. On hosts with Files → Locations, verify both there. The same username on two servers cannot authorize access to either root by itself. A paused or expired connection needs attention in Accounts. Resume it or reconnect to the intended root, then review the Area binding again. Never switch to a different root to work around a failed request.
 
-## Files and approvals
+## Examples
+
+- Open **WebDAV files**, enter `Reports` as the folder and reload. Inspect
+  `Reports/June.pdf` to check its version before downloading it.
+- With Chat access enabled, select **Manage WebDAV files** and the connection.
+  Ask “Which files in Reports changed yesterday?” Check the time zone and
+  any missing timestamps before relying on the answer.
+- To keep the original, ask “Copy Reports/June.pdf to Archive/June.pdf.”
+  Check the proposed source version and new path before approving. The
+  destination folder must already exist and the new name must be free.
+
+### Browse and inspect
 
 Open one folder at a time, or enter its relative path and reload. For the next page use the reported offset. Start again at 0 in a new folder. The view returns up to 50 rows per request and Chat up to 10. Inspect a single path for the quoted strong ETag. The server panel shows advertised methods. An advertised method still requires an explicit grant. Size -1 means unknown.
 
-On `partial`, inspect each item’s HTTP status and property errors before proceeding. An `offline` result means the server could not be reached. Reconnect and reload. For `rateLimited`, wait the reported delay. On `restricted`, test that connection in Accounts and compare server access with the Area binding. A denial can mean either a login problem or insufficient permission. An `unavailable` result can mean a missing folder or a timed-out server. None of these states proves the folder is empty.
+On `partial`, inspect each item’s HTTP status and property errors before proceeding. In the 1.1.0 development version, an `offline` result means the server could not be reached. Reconnect and reload. For `rateLimited`, wait the reported delay. On `restricted`, test that connection in Accounts and compare server access with the Area binding. A denial can mean either a login problem or insufficient permission. An `unavailable` result can mean a missing folder or a timed-out server. None of these states proves the folder is empty.
+
+### Preview without saving a copy (1.1.0 in development)
 
 Select a regular file in the list and choose **Preview selected file**. This manual action (`previewfile`) uses the path and quoted strong ETag from that row. It needs a known size and a supported format. For a PDF, choose a page from 1 to 500 within the document. The host checks the version and length again after reading. If the file changed, reload and select it again. Preview produces no save handle and needs no local output folder.
+
+### Save a copy between locations (1.1.0 in development)
+
+In Files → Locations select a file, choose the copy action, then check both connections, folders, the name and the transfer direction. The host can copy one supported regular file of at most 192 KiB at a time. The Area must permit browsing at both ends. For WebDAV as the source, enable `download` with `dav.read`. For WebDAV as the destination, enable `upload` with `dav.create` and `dav.read`. Both need `dav.list`. A metadata-only grant cannot transfer file contents.
+
+The host requires a current strong ETag and an exact file size for the WebDAV source. A WebDAV destination requires a complete directory listing and a strong folder ETag. After approval the host rechecks the selected versions, creates a new file without replacing an existing item and verifies its contents. The source stays in place. If a reply is lost, inspect the destination and receipt before making another request. This handoff is independent of same-root copy and local save. Chat, scheduled refresh and the widget cannot request a transfer.
+
+### Recent files
+
+Bind the widget to the same connector and select a read-only scheduled refresh with network access if needed. The widget reads the last committed snapshot of up to eight direct children by modification time. It does not issue live directory requests. Times display in local time. A missing time can make the result partial. Failed refreshes leave the previous snapshot marked stale. An unavailable snapshot is distinct from an empty folder. Check the selected account and last successful time before relying on it. The snapshot is a host cache and cannot serve as a backup.
+
+## Requirements
+
+- WebDAV 1.0.0 requires Aides 0.8.0 or later with host v1 support. The
+  development version, 1.1.0, requires Aides 0.8.1 or later and matching host
+  capabilities.
+- Use a WebDAV account with a revocable app password and an HTTPS folder
+  reachable from the workspace host. Configure the final URL directly.
+- Conditional replacement requires a server that enforces version checks.
+  For Chat, configure an Aides model and grant the chosen destination access.
+
+## Permissions
+
+Start with `dav.list` on the selected connection and resource. This grants
+access to names and metadata in the selected folder.
+
+For Chat, also grant `dav.agent` and the intended `dav.local` or `dav.cloud` destination. Cloud use needs separate approval. A local reviewer on a cloud request also needs local permission. Select the connection and Skill explicitly. The model can see authorized names and metadata, which can be sensitive. The WebDAV Skill cannot fetch file contents.
 
 | Action | Extra grants beyond dav.list | Safeguard |
 | --- | --- | --- |
 | Inspect or browse | None | One item or one level in the selected root |
-| Preview selected file | dav.read | Read only the selected version, without staging a copy |
+| Preview selected file (1.1.0 in development) | dav.read | Read only the selected version, without staging a copy |
 | Upload new | dav.create, dav.read, local source list/read | New path only, verified by SHA-256 read-back |
 | Replace | dav.replace, dav.read, local source list/read | Current strong ETag, conditional support and approved digest |
 | Download and preview a temporary copy | dav.read, authorized output for local save | A temporary selection expires on edits or failure |
@@ -38,25 +104,18 @@ Select a regular file in the list and choose **Preview selected file**. This man
 
 Each action must also be enabled in the binding. Local grants are independent of remote access. Pick a single source or directory on the workspace host for upload, and choose an output directory to save a download. Supply the output name and PDF page before downloading, or page 1 for other formats. Preview is optional. Changing fields invalidates the previous result. If a preview is unsupported, download again before saving. Upload and download are limited to 32 MiB per file. Check the source name, hash, destination and operation at approval. Allow each write separately. Approved copies and moves verify metadata and location. Download to check the contents when necessary.
 
-For a rename, keep the parent folder and supply the new full path. Use a new upload path when a server lacks a strong ETag or does not honor conditional requests. Replacement requires a 412 response to the host's read-only mismatched HEAD probe. The server must enforce conditions on writes. After 409 or 412, inspect again and seek a fresh decision. If the outcome is unknown, inspect the old path, the proposed new path and the receipt. Do not resend automatically. The WebDAV copy and move actions stay in one root. The connector has no delete, recursive tree or sharing actions.
+For a rename, keep the parent folder and supply the new full path. Use a new upload path when a server lacks a strong ETag or does not honor conditional requests. Replacement requires a 412 response to the host's read-only mismatched HEAD probe. The server must enforce conditions on writes. After 409 or 412, inspect again and seek a fresh decision. If the outcome is unknown, inspect the old path, the proposed new path and the receipt. Do not resend automatically. The WebDAV copy and move actions stay in one root.
 
-## Save a copy between locations
+### Retention and rollback
 
-In Files → Locations select a file, choose the copy action, then check both connections, folders, the name and the transfer direction. The host can copy one supported regular file of at most 192 KiB at a time. The Area must permit browsing at both ends. For WebDAV as the source, enable `download` with `dav.read`. For WebDAV as the destination, enable `upload` with `dav.create` and `dav.read`. Both need `dav.list`. A metadata-only grant cannot transfer file contents.
-
-The host requires a current strong ETag and an exact file size for the WebDAV source. A WebDAV destination requires a complete directory listing and a strong folder ETag. After approval the host rechecks the selected versions, creates a new file without replacing an existing item and verifies its contents. The source stays in place. If a reply is lost, inspect the destination and receipt before making another request. This handoff is independent of same-root copy and local save. Chat, scheduled refresh and the widget cannot request a transfer.
-
-## Recent files
-
-Bind the widget to the same connector and select a read-only scheduled refresh with network access if needed. The widget reads the last committed snapshot of up to eight direct children by modification time. It does not issue live directory requests. Times display in local time. A missing time can make the result partial. Failed refreshes leave the previous snapshot marked stale. An unavailable snapshot is distinct from an empty folder. Check the selected account and last successful time before relying on it. The snapshot is a host cache and cannot serve as a backup.
-
-## Retention and rollback
-
-Aides 0.8.0 can keep WebDAV 1.0.0. The newer package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
+Aides 0.8.0 can keep WebDAV 1.0.0. The 1.1.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
 
 There is no component database or migration. Revoking a grant or removing the component leaves user files intact. Disconnect to invalidate the host connection and revoke the app password at the server separately. Rebind after credential rotation. Confirm access before resuming. Never retry a write after an unknown outcome without checking the receipt and server. On upgrade failure keep the last verified compatible installation. Back up user files independently.
 
-## Verify
+## Development
+
+Use development ZIPs only in isolated debug workspaces. GitHub source
+archives are unsuitable for installation.
 
 Use Node.js 24.12+ and a reviewed components checkout supporting host v1 at 0.8.1. Use the same revision as the two pinned workflows. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
 
@@ -81,3 +140,15 @@ node "$AIDES_COMPONENT_CLI" preview component widgets/recent.json normal test/fi
 ~~~
 
 English is the source and fallback language. Add optional translations under component/locales/ using canonical BCP 47 file names. Translate labels only. Keep operation IDs, ETags, paths, receipt values and caller grants unchanged.
+
+## Contributing
+
+Follow the [development checklist](AGENTS.md) and
+[contribution guide](CONTRIBUTING.md). Include a synthetic regression case,
+note new permissions and compatibility, and record the verified ZIP digest
+in your pull request. Keep archives out of Git. Describe user-visible changes
+in the [changelog](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
