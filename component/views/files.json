@@ -4,6 +4,34 @@
   "accessibility": "@l10n:view.files.name",
   "emptyState": "@l10n:empty",
   "errorState": "@l10n:error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "webdav",
+      "operation": "browse",
+      "layout": "list",
+      "fields": [
+        "items.name",
+        "items.kind",
+        "items.modified",
+        "items.size",
+        "items.code"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "webdav",
+      "operation": "inspect",
+      "layout": "list",
+      "fields": [
+        "items.name",
+        "items.kind",
+        "items.modified",
+        "items.size",
+        "items.code"
+      ]
+    }
+  ],
   "state": {
     "path": "",
     "offset": 0,

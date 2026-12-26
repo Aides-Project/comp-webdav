@@ -7,7 +7,7 @@ import cases from './fixtures/contracts.json' with {type:'json'}
 const operations = Object.fromEntries(connector.operations.map(op => [op.id, op]))
 
 test('One host-controlled connection and root, explicit callers and closed requests', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(connector.connections, [{id:'webdav',origin:'https://webdav.invalid'}])
   assert.deepEqual(connector.resources, [{id:'dav',type:'resource'}])
   for (const op of connector.operations) {

@@ -1,11 +1,10 @@
 # Changelog
 
-## Unreleased
-
-Planned for WebDAV 1.1.0.
+## 1.2.0
 
 ### Added
 
+- Show temporary, read-only Chat summaries of authorized folder listings and individual items in English and Simplified Chinese. Open WebDAV files on the same binding to review previews and saves.
 - Preview a selected version of a file in WebDAV files or Files → Locations. The preview grants no save handle, Chat access or scheduled download.
 - Save a verified copy between locations with separate permissions for the source and destination.
 
@@ -18,6 +17,7 @@ Planned for WebDAV 1.1.0.
 
 ### Upgrade
 
+- This development build requires Aides 0.8.3 with chatSummary v1. It includes the unreleased 1.1.0 changes and adds no grants or data migration.
 - Review existing bindings after upgrading. Enable selected-file previews only where needed and review scheduled refreshes separately. WebDAV 1.0.0 remains compatible with Aides 0.8.0.
 
 ## 1.0.0

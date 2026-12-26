@@ -89,11 +89,25 @@ There is no component database or migration. Revoking a grant or removing the co
 
 ## Development
 
-### Testing WebDAV 1.1.0
+### Testing WebDAV 1.2.0
 
-WebDAV 1.1.0 is in development and requires Aides 0.8.1 or later with matching host capabilities. Aides 0.8.0 can keep WebDAV 1.0.0. The 1.1.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
+WebDAV 1.2.0 is in development and requires Aides 0.8.3 or later with chatSummary v1. Aides 0.8.0 can keep WebDAV 1.0.0. The 1.2.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
 
 In **Settings → Accounts**, set up one connection per HTTPS folder. Where available, test the connection in Accounts. The host checks only that the exact root is a collection with a depth-zero PROPFIND. A public folder may allow this anonymously. Success alone cannot establish the account identity, permission to list children or permission to write.
+
+### Read folder metadata in Chat
+
+With the intended folder and Skill selected, ask “What changed in Reports?”
+or “Check Reports/June.pdf”. After an authorized browse or inspection,
+the temporary card shows names, types, modification times, byte counts
+and HTTP status codes. A size of −1 means unknown. A partial page or
+denied request cannot confirm an empty folder.
+
+The card omits paths, account and server details, version tags and file
+contents. It cannot refresh, preview, save or change files. Open **WebDAV
+files** on the same binding and select the file again for separate review.
+If the card expires or access changes, check the connection before asking
+for fresh metadata. An earlier card cannot authorize a transfer.
 
 ### Connection problems
 
@@ -118,7 +132,7 @@ The host requires a current strong ETag and an exact file size for the WebDAV so
 Use development ZIPs only in isolated debug workspaces. GitHub source
 archives are unsuitable for installation.
 
-Use Node.js 24.12+ and a reviewed components checkout supporting host v1 at 0.8.1. Use the same revision as the two pinned workflows. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
+Use Node.js 24.12+ and a reviewed components checkout supporting chatSummary v1. For release checks, both workflows must first pin a reviewed revision that supports this contract. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
 
 ~~~sh
 for check in inspect validate locales test
@@ -126,12 +140,13 @@ do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-For a local upgrade check, set `AIDES_DEBUG_SERVER` to an isolated debug executable and run `node /path/to/components/cli/isolated.mts dist/webdav-1.1.0.zip - /path/to/webdav-1.0.0.zip`. Keep each ZIP beside its checksum. Also test separate roots, active bindings, revocation and removal with disposable data before requesting release approval. Keep the manifest, tag and checksum aligned.
+For a local upgrade check, set `AIDES_DEBUG_SERVER` to an isolated debug executable and run `node /path/to/components/cli/isolated.mts dist/webdav-1.2.0.zip - /path/to/webdav-1.0.0.zip`. Keep each ZIP beside its checksum. Also test separate roots, active bindings, revocation and removal with disposable data before requesting release approval. Keep the manifest, tag and checksum aligned.
 
 The normal, degraded, offline, restricted and access fixtures under test/fixtures/ cover ordinary listings, partial errors, connection failures, denied roots, stale snapshots and limited or unavailable service. With a debug AidesDesktop set as AIDES_DESKTOP, preview both languages and repeat for empty, error and denied states.
 
