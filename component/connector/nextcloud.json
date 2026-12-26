@@ -1,0 +1,2923 @@
+{
+  "connections": [
+    {
+      "id": "nextcloud",
+      "origin": "https://nextcloud.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dav",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "capabilities",
+      "name": "Check server methods",
+      "aliases": [
+        "检测服务器支持的方法"
+      ],
+      "description": "Check methods advertised for this HTTPS root. Permissions still apply.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "methods": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "browse",
+      "name": "Browse Nextcloud folder",
+      "aliases": [
+        "浏览 Nextcloud 文件夹"
+      ],
+      "description": "One level in the selected root. Use original names separated by / and an empty path for the root. Follow next only as needed.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported",
+              "offline"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported",
+                    "offline"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect Nextcloud item",
+      "aliases": [
+        "核对 Nextcloud 项目"
+      ],
+      "description": "Read metadata and the exact quoted ETag for one relative path. Check both paths after an uncertain change.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "filelist",
+      "name": "List authorized local files",
+      "aliases": [
+        "列出已授权的本机文件"
+      ],
+      "description": "List selected upload sources and obtain the new-file directory handle.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "more": {
+                  "type": "boolean"
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "name",
+                "size",
+                "kind",
+                "mediaType",
+                "handle"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "more",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "list",
+        "version": 1
+      },
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "digest",
+      "name": "Check local SHA-256",
+      "aliases": [
+        "核对本机文件 SHA-256"
+      ],
+      "description": "Read metadata and digest of a selected local file.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "name",
+          "size",
+          "kind",
+          "mediaType",
+          "handle",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1
+      },
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "download",
+      "name": "Download temporary copy",
+      "aliases": [
+        "下载临时副本"
+      ],
+      "description": "Download up to 32 MiB. Use a quoted ETag when available. An empty tag selects the latest file.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "size",
+              "kind",
+              "mediaType",
+              "handle",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "preview",
+      "name": "Preview download",
+      "aliases": [
+        "预览下载内容"
+      ],
+      "description": "Open a native preview of the staged file.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "size",
+              "kind",
+              "mediaType",
+              "handle",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "size",
+              "kind",
+              "mediaType",
+              "handle",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "size",
+          "kind",
+          "mediaType",
+          "preview",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "preview",
+        "version": 1
+      },
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "save",
+      "name": "Review new local copy",
+      "aliases": [
+        "复核本机另存副本"
+      ],
+      "description": "Save under a new name in the selected output directory. Keep the extension.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "size",
+              "kind",
+              "mediaType",
+              "handle",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "handle",
+          "directory",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "unknown",
+                    "pending"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "create",
+        "version": 1
+      },
+      "effects": [
+        "create"
+      ]
+    },
+    {
+      "id": "upload",
+      "name": "Review new upload",
+      "aliases": [
+        "复核新文件上传"
+      ],
+      "description": "Upload one selected file to a new relative path. Never overwrite. Verify the read-back digest.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "path",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "create",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "create",
+        "outbound"
+      ]
+    },
+    {
+      "id": "replace",
+      "name": "Review conditional replacement",
+      "aliases": [
+        "复核按版本替换"
+      ],
+      "description": "Replace only the selected version with the authorized local file. Check the read-back digest.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "handle",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "update",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "update",
+        "outbound"
+      ]
+    },
+    {
+      "id": "mkdir",
+      "name": "Review new Nextcloud folder",
+      "aliases": [
+        "复核新建 Nextcloud 文件夹"
+      ],
+      "description": "Propose one new folder under an existing parent. Use a complete relative path.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "create",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "create",
+        "outbound"
+      ]
+    },
+    {
+      "id": "copy",
+      "name": "Review Nextcloud copy",
+      "aliases": [
+        "复核 Nextcloud 复制"
+      ],
+      "description": "Copy a file to a new relative path within the same root. Use the exact quoted strong source ETag. Never overwrite.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "destination",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "create",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "create",
+        "outbound"
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Review move or rename",
+      "aliases": [
+        "复核移动或改名"
+      ],
+      "description": "Move or rename a file within this root. Require a quoted strong source ETag and a complete new path. Never overwrite.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "destination",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "update",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "update",
+        "outbound"
+      ]
+    },
+    {
+      "id": "refresh",
+      "name": "Refresh recent Nextcloud files",
+      "aliases": [
+        "刷新最近更改的 Nextcloud 文件"
+      ],
+      "description": "Read one level under the selected root on a separately authorized schedule.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "sync",
+        "action": "refresh",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "name": "Show cached changes",
+      "aliases": [
+        "查看最近更改快照"
+      ],
+      "description": "Show up to eight recent entries in the selected root. Check freshness and the last successful refresh.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "stale": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items",
+          "stale"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "previewfile",
+      "name": "Preview selected Nextcloud file",
+      "aliases": [
+        "预览所选 Nextcloud 文件"
+      ],
+      "description": "Request a native preview of this version only. Requires a strong quoted ETag and a known size. No local save.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "path",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "staged"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "size",
+          "mediaType",
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    },
+    {
+      "id": "versions",
+      "name": "List Nextcloud file versions",
+      "aliases": [
+        "查看 Nextcloud 文件版本"
+      ],
+      "description": "List up to 50 versions of the selected file. Requires separate version access and the current strong ETag. No restore.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "path",
+          "etag"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "unsupported"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "folder",
+                    "file",
+                    "error"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": -1
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "etag": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "kind",
+                "size",
+                "modified",
+                "etag",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "verified",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "unsupported"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "methods": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "path",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "path",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "dav"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "nextcloud"
+        }
+      },
+      "connection": "nextcloud",
+      "effects": [
+        "read",
+        "outbound"
+      ]
+    }
+  ]
+}
