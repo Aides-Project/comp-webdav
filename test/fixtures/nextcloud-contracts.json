@@ -56,28 +56,28 @@
     "output": {
       "status": "partial",
       "source": "Nextcloud",
-      "path": "子目录",
+      "path": "",
       "asOf": "2026-12-21T12:00:00Z",
       "items": [
         {
           "name": "图 100%.txt",
-          "path": "子目录/图 100%.txt",
+          "path": "",
           "kind": "file",
           "size": 22,
           "modified": "2026-12-21T12:00:00Z",
-          "etag": "\"version-1\"",
+          "etag": "",
           "code": 200,
           "detail": ""
         },
         {
-          "name": "图 100%.txt",
-          "path": "子目录/图 100%.txt",
+          "name": "",
+          "path": "",
           "kind": "error",
           "size": -1,
-          "modified": "2026-12-21T12:00:00Z",
+          "modified": "",
           "etag": "",
           "code": 403,
-          "detail": "resourcetype 403"
+          "detail": ""
         }
       ],
       "next": 2
@@ -94,16 +94,16 @@
     "output": {
       "status": "ok",
       "source": "Nextcloud",
-      "path": "子目录/图 100%.txt",
+      "path": "",
       "asOf": "2026-12-21T12:00:00Z",
       "items": [
         {
           "name": "图 100%.txt",
-          "path": "子目录/图 100%.txt",
+          "path": "",
           "kind": "file",
           "size": 22,
           "modified": "2026-12-21T12:00:00Z",
-          "etag": "\"version-1\"",
+          "etag": "",
           "code": 200,
           "detail": ""
         }
@@ -1984,6 +1984,103 @@
           "detail": ""
         }
       ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "restricted",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "retryAfter": 5
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "unavailable",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "unsupported",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
     }
   }
 ]

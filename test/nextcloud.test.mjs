@@ -47,3 +47,19 @@ test('Limit model access, automation and versions independently', () => {
     assert.deepEqual(ops[id].availability,['view'])
   }
 })
+
+test('Agent projections omit provider paths, versions, error details and unreadable metadata', () => {
+  const accepted = contracts.filter(c=>c.caller==='agent' && c.expect==='accept')
+  assert.deepEqual(accepted.map(c=>c.output.status).sort(),
+    ['empty','offline','ok','partial','rateLimited','restricted','unavailable','unsupported'])
+  for (const {input,output} of accepted) {
+    assert.ok(input.path)
+    assert.equal(output.path,'')
+    assert.equal(output.source,'Nextcloud')
+    assert.equal(output.summary,undefined)
+    for (const row of output.items) {
+      for(const key of ['path','etag','detail']) assert.equal(row[key],'')
+      if(row.code !== 200) assert.deepEqual([row.name,row.size,row.modified],['',-1,''])
+    }
+  }
+})
