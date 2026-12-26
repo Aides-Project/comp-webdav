@@ -81,17 +81,21 @@ Contacts require their own sign-in, collection and permission decisions.
   Check the proposed source version and new path before approving. The
   destination folder must already exist and the new name must be free.
 
-### Check a Nextcloud file
+### Save or organize a Nextcloud file
 
-Open the Nextcloud view, enter `Reports` and select `June.pdf`. Preview the
-selected revision or, with `dav.versions`, list previous versions. The host
-queries the [version collection](https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/versions.html)
-by the selected file's server ID. A moved or changed selection must be
-reloaded. An unavailable versions app or missing privilege can block the
-list without blocking ordinary browsing. Ask the authorized local model
-“Which files in Reports changed yesterday?” to compare available modification
-times. Check the time zone, pagination and missing timestamps. No recursive
-scan runs.
+Open **Nextcloud files** in the Area bound to the intended account and folder. Select the file in the list. **Preview selected file** reads that revision without saving it. **Show version history** needs separate access and shows at most 50 prior versions, newest first. You can inspect the list without restoring a version.
+
+Choose **Download temporary copy** on that row to save a copy. Confirm the name, keep the extension and choose **Review new local copy**. You need storage permission and a writable output folder on the workspace host. You can change the name and preview page while the download is staged. If you change folders, edit other fields or lose access, return to the list and download again.
+
+For a new upload, enter the full relative path of a new file, choose a permitted source file and verify its SHA-256. For replacement, copy, move or rename, inspect the current path and paste the quoted strong ETag. Review replacements separately. Copy and move require a new destination. To rename, change only the last path segment. If a request times out, check the receipt and both paths before retrying.
+
+The host queries the [version collection](https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/versions.html)
+by the selected file's server ID. Reload a moved or changed selection. Missing
+version support can block the list without blocking ordinary browsing.
+
+### Check Nextcloud file changes
+
+Select **Check Nextcloud file changes** and the intended Nextcloud folder in the Area. Use an approved local model with `dav.list`, `dav.agent`, `dav.local` and the relevant read operation enabled. Ask “Which files in Reports changed yesterday?” Review the date, time zone and coverage. Each request checks up to ten items on one level. Request the next page separately. For a single item, ask “When did Reports/June.pdf change?” Use the native Nextcloud view for file contents, history and changes. Never paste sign-in details into Chat.
 
 ### Browse and inspect
 
@@ -101,7 +105,9 @@ For a partial result, inspect each item’s HTTP status and property errors befo
 
 ### Recent files
 
-Bind the widget to the same connector and select a read-only scheduled refresh with network access if needed. The widget reads the last committed snapshot of up to eight direct children by modification time. It does not issue live directory requests. Times display in local time. A missing time can make the result partial. Failed refreshes leave the previous snapshot marked stale. An unavailable snapshot is distinct from an empty folder. Check the selected account and last successful time before relying on it. The snapshot is a host cache and cannot serve as a backup.
+**Recent Nextcloud files** reads the last snapshot for one folder. Choose the Nextcloud connection and folder in the Area, grant `dav.list` and `dav.sync`, and allow display and `snapshot`. To populate the widget, separately allow storage and automation for that folder and authorize a network schedule for `refresh`. The widget never runs that operation. It shows up to eight files or folders at this level, ordered by available modification times. Check the connection, status and last refresh before relying on the list. A missing or stale snapshot cannot confirm what is there now. Open **Nextcloud files** to check the current folder on the same connection.
+
+For **manual WebDAV**, bind the widget to the same connector and select a read-only scheduled refresh with network access if needed. The widget reads the last committed snapshot of up to eight direct children by modification time. It does not issue live directory requests. Times display in local time. A missing time can make the result partial. Failed refreshes leave the previous snapshot marked stale. An unavailable snapshot is distinct from an empty folder. Check the selected account and last successful time before relying on it. The snapshot is a host cache and cannot serve as a backup.
 
 ## Requirements
 
@@ -139,7 +145,7 @@ For Chat with **manual WebDAV**, also grant `dav.agent` and the intended `dav.lo
 | Move or rename | dav.move | Same checks as copy, with source absence verified afterwards |
 | Recent files | dav.sync | Separate network grant and read-only automation for refresh |
 
-Each action must also be enabled in the binding. Local grants are independent of remote access. Pick a single source or directory on the workspace host for upload, and choose an output directory to save a download. Supply the output name and PDF page before downloading, or page 1 for other formats. Preview is optional. Changing fields invalidates the previous result. If a preview is unsupported, download again before saving. Upload and download are limited to 32 MiB per file. Check the source name, hash, destination and operation at approval. Allow each write separately. Approved copies and moves verify metadata and location. Download to check the contents when necessary.
+Each action must also be enabled in the binding. Local grants are independent of remote access. Pick a single source or directory on the workspace host for upload, and choose an output directory to save a download. For the manual WebDAV view, set the output name and PDF page before downloading, or use page 1 for other formats. Preview is optional. In manual WebDAV, changing fields invalidates the previous result. If a preview is unsupported, download again before saving. Upload and download are limited to 32 MiB per file. Check the source name, hash, destination and operation at approval. Allow each write separately. Approved copies and moves verify metadata and location. Download to check the contents when necessary.
 
 For a rename, keep the parent folder and supply the new full path. Use a new upload path when a server lacks a strong ETag or does not honor conditional requests. Replacement requires a 412 response to the host's read-only mismatched HEAD probe. The server must enforce conditions on writes. After 409 or 412, inspect again and seek a fresh decision. If the outcome is unknown, inspect the old path, the proposed new path and the receipt. Do not resend automatically. The WebDAV copy and move actions stay in one root.
 
@@ -164,7 +170,7 @@ WebDAV 1.3.0 is in development and requires Aides 0.8.3 or later with chatSummar
 
 In **Settings → Accounts**, set up one connection per HTTPS folder. Where available, test the connection in Accounts. The host checks only that the exact root is a collection with a depth-zero PROPFIND. A public folder may allow this anonymously. Success alone cannot establish the account identity, permission to list children or permission to write.
 
-### Read folder metadata in Chat
+### Read manual WebDAV folder metadata in Chat
 
 With the intended folder and Skill selected, ask “What changed in Reports?”
 or “Check Reports/June.pdf”. After an authorized browse or inspection,
