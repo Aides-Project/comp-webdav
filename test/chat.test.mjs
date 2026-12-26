@@ -5,6 +5,7 @@ import {cpSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import page from '../component/views/files.json' with {type:'json'}
+import nextcloud from '../component/views/nextcloud.json' with {type:'json'}
 import widget from '../component/widgets/recent.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
 import connector from '../component/connector/webdav.json' with {type:'json'}
@@ -16,7 +17,8 @@ const fields = ['items.name','items.kind','items.modified','items.size','items.c
 const cli = process.env.AIDES_COMPONENT_CLI
 
 test('Only the bound Files view projects authorized metadata, with no inline action',()=>{
-  assert.deepEqual(manifest.views.map(v=>[v.id,v.requires]),[['files',['connector:webdav']]])
+  assert.deepEqual(manifest.views.map(v=>[v.id,v.requires]),[['files',['connector:webdav']],['nextcloud',['connector:nextcloud']]])
+  assert.equal(nextcloud.chat,undefined)
   assert.equal(widget.chat,undefined)
   assert.deepEqual(page.chat,['browse','inspect'].map(operation=>({
     mode:'summary',connector:'webdav',operation,layout:'list',fields

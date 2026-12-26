@@ -36,7 +36,6 @@
       ],
       "aliases": [
         "浏览 WebDAV 目录",
-        "查找 Nextcloud 文件",
         "移动 WebDAV 文件",
         "复制 WebDAV 文件",
         "新建 WebDAV 文件夹"
@@ -46,6 +45,26 @@
         "查看已选网盘中报告的修改时间。",
         "Move the selected report to Archive without replacing anything.",
         "请把报告复制到归档目录，保留原件。"
+      ]
+    },
+    {
+      "id": "nextcloud",
+      "name": "Check Nextcloud file changes",
+      "entry": "skills/nextcloud/SKILL.md",
+      "requires": [
+        "connector:nextcloud"
+      ],
+      "aliases": [
+        "Nextcloud file metadata",
+        "Nextcloud 文件变更",
+        "查询 Nextcloud 修改时间",
+        "查找 Nextcloud 文件"
+      ],
+      "examples": [
+        "Which files in Reports changed yesterday?",
+        "昨天改了哪些文件？",
+        "When did Reports/June.pdf change?",
+        "报告/六月.pdf 何时修改？"
       ]
     }
   ],
@@ -57,6 +76,14 @@
       "requires": [
         "connector:webdav"
       ]
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud files",
+      "entry": "views/nextcloud.json",
+      "requires": [
+        "connector:nextcloud"
+      ]
     }
   ],
   "widgets": [
@@ -66,6 +93,14 @@
       "entry": "widgets/recent.json",
       "requires": [
         "connector:webdav"
+      ]
+    },
+    {
+      "id": "nextcloud",
+      "name": "Recent Nextcloud files",
+      "entry": "widgets/nextcloud.json",
+      "requires": [
+        "connector:nextcloud"
       ]
     }
   ]

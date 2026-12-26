@@ -121,7 +121,8 @@ test('Discover a partial language and verify an isolated archive without starter
   assert.equal(run('verify',archive,archive+'.sha256').sha256,pkg.sha256)
   assert.deepEqual(run('validate',copy).files.sort(),[
     'component.json','connector/nextcloud.json','connector/webdav.json','locales/en.json','locales/fr.json','locales/zh-Hans.json',
-    'skills/webdav/SKILL.md','views/files.json','widgets/recent.json'
+    'skills/nextcloud/SKILL.md','skills/webdav/SKILL.md','views/files.json','views/nextcloud.json',
+    'widgets/nextcloud.json','widgets/recent.json'
   ])
 })
 

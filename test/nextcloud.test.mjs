@@ -63,3 +63,11 @@ test('Agent projections omit provider paths, versions, error details and unreada
     }
   }
 })
+
+test('The direct Nextcloud lookup alias selects only the local metadata Skill', () => {
+  assert.deepEqual(manifest.skills.filter(skill=>skill.aliases.includes('查找 Nextcloud 文件')).map(s=>s.id),
+    ['nextcloud'])
+  for (const section of ['views','skills','widgets']) {
+    assert.deepEqual(manifest[section].map(item=>item.requires),[['connector:webdav'],['connector:nextcloud']])
+  }
+})
