@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with {type:'json'}
 import nextcloud from '../component/connector/nextcloud.json' with {type:'json'}
 import manual from '../component/connector/webdav.json' with {type:'json'}
+import manualContracts from './fixtures/contracts.json' with {type:'json'}
 import contracts from './fixtures/nextcloud-contracts.json' with {type:'json'}
 
 const ops = Object.fromEntries(nextcloud.operations.map(op => [op.id, op]))
@@ -71,3 +72,27 @@ test('The direct Nextcloud lookup alias selects only the local metadata Skill', 
     assert.deepEqual(manifest[section].map(item=>item.requires),[['connector:webdav'],['connector:nextcloud']])
   }
 })
+
+for (const [source, connector, examples] of [
+  ['WebDAV', manual, manualContracts], ['Nextcloud', nextcloud, contracts]
+]) {
+  test(source + ' covers each authorized caller and returns the selected item to the View', () => {
+    const id = connector.connections[0].id
+    for (const operation of connector.operations) {
+      const accepted = examples.filter(c => c.connector === id && c.operation === operation.id && c.expect === 'accept')
+      assert.deepEqual(new Set(accepted.map(c => c.caller)), new Set(operation.availability), operation.id)
+    }
+    const item = examples.find(c => c.connector === id && c.operation === 'inspect' &&
+      c.caller === 'view' && c.expect === 'accept' && c.output?.status === 'ok')
+    assert.ok(item)
+    const {input, output} = item
+    assert.equal(output.source, source)
+    assert.equal(output.path, input.path)
+    assert.equal(output.items.length, 1)
+    const [row] = output.items
+    assert.equal(row.code, 200)
+    assert.equal(row.path, input.path)
+    assert.equal(row.name, input.path.split('/').at(-1))
+    assert.match(row.etag, /^"[^"]+"$/)
+  })
+}

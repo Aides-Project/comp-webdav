@@ -112,6 +112,33 @@
   },
   {
     "connector": "nextcloud",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
     "operation": "browse",
     "caller": "view",
     "input": {
