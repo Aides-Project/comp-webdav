@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+- Connect Nextcloud through its browser login flow, select one folder and grant version history separately.
+- Review current files, transfer verified copies and approve individual changes in the selected folder.
+- Restrict Nextcloud Chat to authorized local metadata queries. Refresh recent changes under a separate network and storage grant.
+
+### Upgrade
+
+- Requires Aides 0.8.3 or later with the Nextcloud host profile. Existing WebDAV folders keep their manual connection. No automatic sign-in, new grants or file migration.
+- Disconnect Nextcloud separately and check the server's security settings when password revocation is unconfirmed.
+
 ## 1.2.0
 
 ### Added
