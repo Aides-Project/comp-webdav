@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "webdav",
   "name": "WebDAV",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minAidesVersion": "0.8.3",
   "description": "Browse a selected WebDAV folder and verify file changes.",
   "license": "MIT",
@@ -19,6 +19,11 @@
       "id": "webdav",
       "name": "WebDAV",
       "entry": "connector/webdav.json"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "entry": "connector/nextcloud.json"
     }
   ],
   "skills": [

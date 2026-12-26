@@ -1,0 +1,1989 @@
+[
+  {
+    "connector": "nextcloud",
+    "operation": "capabilities",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "methods": "PROPFIND, GET"
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "path": ""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "path": "子目录"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "partial",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "error",
+          "size": -1,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "",
+          "code": 403,
+          "detail": "resourcetype 403"
+        }
+      ],
+      "next": 2
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "offset": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "offset": 4097
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "endpoint": "https://elsewhere.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "depth": "infinity"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "resource": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "authorization": "example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "path": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "secret": "unexpected"
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "secret",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "browse",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "capabilities",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "name": "local.txt",
+          "kind": "external",
+          "mediaType": "text/plain",
+          "size": 22,
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "more": false,
+      "offset": 1,
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "digest",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept",
+    "output": {
+      "name": "local.txt",
+      "kind": "external",
+      "mediaType": "text/plain",
+      "size": 22,
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "file": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "restricted",
+      "source": "Nextcloud",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "accept",
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "mediaType": "text/plain",
+      "size": 22,
+      "preview": {},
+      "file": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "accept",
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "copy.txt",
+          "status": "ok",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "source": "Nextcloud",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "filelist",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "filelist",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "filelist",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "filelist",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "digest",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "digest",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "digest",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "digest",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "preview",
+    "caller": "widget",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "preview",
+    "caller": "automation",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "preview",
+    "caller": "script",
+    "input": {
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "save",
+    "caller": "script",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt",
+      "handle": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "digest",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "copy.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "handle": {
+        "name": "local.txt",
+        "kind": "external",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "/tmp/file.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "file": {
+        "name": "图 100%.txt",
+        "kind": "staged",
+        "mediaType": "text/plain",
+        "size": 22,
+        "handle": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "bytes": "not allowed"
+      }
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "mkdir",
+    "caller": "view",
+    "input": {
+      "path": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"version-1\""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "source": "Nextcloud",
+      "path": "子目录/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "*"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "*"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "*"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "widget",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "automation",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "replace",
+    "caller": "script",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "stale": false
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "unavailable",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "",
+      "items": [],
+      "stale": true
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "stale": false
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "unavailable",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "",
+      "items": [],
+      "stale": true
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "refresh",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "refresh",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "refresh",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "refresh",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "path": "outside"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "snapshot",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "子目录",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        },
+        {
+          "name": "图 100%.txt",
+          "path": "子目录/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ],
+      "stale": true
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "capabilities",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "methods": "PROPFIND, GET",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Nextcloud",
+          "path": "",
+          "asOf": "2026-12-21T12:00:00Z",
+          "methods": "PROPFIND, GET"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "capabilities",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [],
+      "methods": "PROPFIND, GET",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Nextcloud",
+          "path": "",
+          "asOf": "",
+          "credential": "forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": {
+        "kind": "text",
+        "text": "Sample"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "Report.pdf",
+      "etag": "\"version-1\"",
+      "page": 500
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "agent",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "widget",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "automation",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "script",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "*"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "page": 501
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "url": "https://other.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "resource": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\"",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": {
+        "kind": "text",
+        "text": "Sample"
+      },
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "external",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": {
+        "kind": "text",
+        "text": "Sample"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "previewfile",
+    "caller": "view",
+    "input": {
+      "path": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "output": {
+      "name": "图 100%.txt",
+      "kind": "staged",
+      "size": 22,
+      "mediaType": "text/plain",
+      "preview": null
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "path": "Reports/June.pdf",
+      "etag": "\"v2\""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Nextcloud",
+      "path": "Reports/June.pdf",
+      "asOf": "2026-12-24T12:00:00Z",
+      "items": [
+        {
+          "name": "1733001234",
+          "path": "",
+          "kind": "file",
+          "size": 120,
+          "modified": "2024-11-30T20:33:54Z",
+          "etag": "",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "path": "Reports/June.pdf",
+      "etag": "\"v2\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "widget",
+    "input": {
+      "path": "Reports/June.pdf",
+      "etag": "\"v2\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "path": "folder"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "path": "Reports/June.pdf",
+      "etag": "\"v2\"",
+      "fileid": "25"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "path": "Reports/June.pdf",
+      "etag": "\"v2\"",
+      "restore": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "path": "Reports/June.pdf",
+      "etag": "\"v2\"",
+      "endpoint": "https://other.test"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "mkdir",
+    "caller": "agent",
+    "input": {
+      "path": "归档"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "agent",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "mkdir",
+    "caller": "view",
+    "input": {
+      "path": "归档"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "source": "Nextcloud",
+      "path": "归档",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "归档",
+          "path": "归档",
+          "kind": "folder",
+          "size": -1,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "source": "Nextcloud",
+      "path": "归档/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "归档/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  {
+    "connector": "nextcloud",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "path": "子目录/图 100%.txt",
+      "destination": "归档/图 100%.txt",
+      "etag": "\"version-1\""
+    },
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "source": "Nextcloud",
+      "path": "归档/图 100%.txt",
+      "asOf": "2026-12-21T12:00:00Z",
+      "items": [
+        {
+          "name": "图 100%.txt",
+          "path": "归档/图 100%.txt",
+          "kind": "file",
+          "size": 22,
+          "modified": "2026-12-21T12:00:00Z",
+          "etag": "\"version-1\"",
+          "code": 200,
+          "detail": ""
+        }
+      ]
+    }
+  }
+]

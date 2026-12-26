@@ -120,7 +120,7 @@ test('Discover a partial language and verify an isolated archive without starter
   const archive=join(tmp,pkg.filename)
   assert.equal(run('verify',archive,archive+'.sha256').sha256,pkg.sha256)
   assert.deepEqual(run('validate',copy).files.sort(),[
-    'component.json','connector/webdav.json','locales/en.json','locales/fr.json','locales/zh-Hans.json',
+    'component.json','connector/nextcloud.json','connector/webdav.json','locales/en.json','locales/fr.json','locales/zh-Hans.json',
     'skills/webdav/SKILL.md','views/files.json','widgets/recent.json'
   ])
 })

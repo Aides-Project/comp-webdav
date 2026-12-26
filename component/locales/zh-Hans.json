@@ -88,5 +88,6 @@
   "ui.status.unsupported": "不受支持",
   "ui.status.offline": "离线",
   "ui.status.pending": "待处理",
-  "ui.status.unknown": "未知"
+  "ui.status.unknown": "未知",
+  "connector.nextcloud.name": "Nextcloud"
 }

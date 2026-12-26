@@ -88,5 +88,6 @@
   "ui.status.unsupported": "Unsupported",
   "ui.status.offline": "Offline",
   "ui.status.pending": "Pending",
-  "ui.status.unknown": "Unknown"
+  "ui.status.unknown": "Unknown",
+  "connector.nextcloud.name": "Nextcloud"
 }
