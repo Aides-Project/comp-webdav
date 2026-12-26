@@ -207,7 +207,7 @@ The host requires a current strong ETag and an exact file size for the WebDAV so
 Use development ZIPs only in isolated debug workspaces. GitHub source
 archives are unsuitable for installation.
 
-Use Node.js 24.12+ and a reviewed components checkout supporting chatSummary v1. For release checks, both workflows must first pin a reviewed revision that supports this contract. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
+Use Node.js 24.12+ and the [pinned components checkout](.github/workflows/check.yml) with chatSummary v1 and Nextcloud support. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
 
 ~~~sh
 for check in inspect validate locales test

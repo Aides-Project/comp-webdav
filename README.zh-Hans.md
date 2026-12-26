@@ -83,7 +83,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向审阅过的 components 检出目录下的 cli/index.mts。只用空输出目录和合成测试数据。
+使用 Node.js 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向[工作流固定的工具提交](.github/workflows/check.yml)中的 cli/index.mts 绝对路径。只用空输出目录和合成测试数据。
 
 ~~~sh
 for check in inspect validate locales test

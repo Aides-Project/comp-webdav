@@ -1,6 +1,6 @@
 # WebDAV development
 
-Use Node 24.12+ and the tools revision pinned in .github/workflows/check.yml and release.yml. Read README.md, CHANGELOG.md, the manifest, entry files, current tests and the pinned specifications/v1 and schemas/v1. Run the README checks from a clean checkout. Keep minAidesVersion at least 0.8.1, execution.version 1 and verify host capability negotiation. Never change a workflow pin without checking the upstream revision and both workflows.
+Use Node 24.12+ and the tools revision pinned in .github/workflows/check.yml, release.yml and showcase.yml. Read README.md, CHANGELOG.md, the manifest, entry files, current tests and the pinned specifications/v1 and schemas/v1. Run the README checks from a clean checkout. Keep minAidesVersion at least 0.8.1, execution.version 1 and verify host capability negotiation. Never change a workflow pin without checking the upstream revision and all four workflow references.
 
 Only the host handles authenticated HTTPS, selected file handles, verification and approvals. No package scripts or credential fields. Use synthetic fixtures outside component/. Test denied access, wrong binding, stale versions and lost replies in an isolated debug host. Preserve prior installations and user files on failure. Specify migration and rollback before changing storage. Keep a changelog and review the inspected ZIP. Production installs use the official signed catalog only. A release or push needs separate authorization.
 
