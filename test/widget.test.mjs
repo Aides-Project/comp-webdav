@@ -146,3 +146,34 @@ test('CLI accepts missing, empty, partial and stale snapshots but rejects caller
   assert.equal(result.cases, cases.length)
   t.diagnostic('Checked ' + cases.length + ' widget and control requests')
 })
+
+for (const [id, page] of [['recent', manual], ['nextcloud', widget]]) {
+  test(`${id} previews use localized, newest-first examples separate from the live snapshot`, () => {
+    const {size, widgetPresentation, ...live} = page
+    assert.equal(size, 'medium')
+    assert.equal(widgetPresentation.version, 1)
+    assert.deepEqual(widgetPresentation.variants, {
+      small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}
+    })
+    const prefix = `@l10n:widget.${id}.sample.`
+    assert(!JSON.stringify(live).includes(prefix))
+    assert.deepEqual(live.dataSources.map(source => source.operation), ['snapshot'])
+    const {rows} = widgetPresentation.sample
+    assert(rows.length > 3 && rows.length <= 6)
+    for (const locale of [en, zh]) {
+      const names = new Set()
+      let previous = '24:00'
+      for (const {title, value, detail} of rows) {
+        assert(title.startsWith(prefix) && value.startsWith(prefix))
+        assert.match(detail, /^@l10n:ui\.kind\.(file|folder)$/)
+        const name = locale[title.slice(6)]
+        const modified = locale[value.slice(6)]
+        assert(name?.trim() && !names.has(name) && locale[detail.slice(6)]?.trim())
+        assert.match(modified, /^(?:[01]\d|2[0-3]):[0-5]\d$/)
+        assert(modified < previous)
+        names.add(name)
+        previous = modified
+      }
+    }
+  })
+}

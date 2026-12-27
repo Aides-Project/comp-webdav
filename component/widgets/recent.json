@@ -1,5 +1,44 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.recent.sample.report.name",
+          "value": "@l10n:widget.recent.sample.report.modified",
+          "detail": "@l10n:ui.kind.file"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.archive.name",
+          "value": "@l10n:widget.recent.sample.archive.modified",
+          "detail": "@l10n:ui.kind.folder"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.budget.name",
+          "value": "@l10n:widget.recent.sample.budget.modified",
+          "detail": "@l10n:ui.kind.file"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.receipts.name",
+          "value": "@l10n:widget.recent.sample.receipts.modified",
+          "detail": "@l10n:ui.kind.folder"
+        }
+      ]
+    }
+  },
   "title": "@l10n:widget.recent.name",
   "accessibility": "@l10n:widget.recent.name",
   "emptyState": "@l10n:snapshot.empty",

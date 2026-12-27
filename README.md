@@ -22,7 +22,7 @@ service profile. The account, folder, model and scheduled refresh are opt-in.
   The host verifies uploads by comparing SHA-256 digests.
 - Create a folder, copy a file, or move or rename a file within the selected
   root. These actions cannot overwrite another file.
-- See up to eight recent items in a widget after a separately authorized refresh.
+- See recent items from a snapshot of up to eight entries after a separately authorized refresh.
 - For Nextcloud, review up to 50 versions of one selected file. The host checks
   its path and current strong ETag before and after the request. A partial list
   can omit older revisions. To restore a version, use the server's own interface.
@@ -105,7 +105,9 @@ For a partial result, inspect each item’s HTTP status and property errors befo
 
 ### Recent files
 
-**Recent Nextcloud files** reads the last snapshot for one folder. Choose the Nextcloud connection and folder in the Area, grant `dav.list` and `dav.sync`, and allow display and `snapshot`. To populate the widget, separately allow storage and automation for that folder and authorize a network schedule for `refresh`. The widget never runs that operation. It shows up to eight files or folders at this level, ordered by available modification times. Check the connection, status and last refresh before relying on the list. A missing or stale snapshot cannot confirm what is there now. Open **Nextcloud files** to check the current folder on the same connection.
+In **Edit widgets**, choose **Recent WebDAV files** or **Recent Nextcloud files**. Each preview uses fictional names and modification times without contacting a server. Small shows one item, medium (the default) up to three and large up to six. The dashboard uses only the selected connection’s authorized snapshot.
+
+**Recent Nextcloud files** reads the last snapshot for one folder. Choose the Nextcloud connection and folder in the Area, grant `dav.list` and `dav.sync`, and allow display and `snapshot`. To populate the widget, separately allow storage and automation for that folder and authorize a network schedule for `refresh`. The widget never runs that operation. The snapshot holds up to eight files or folders at this level, ordered by available modification times. Check the connection, status and last refresh before relying on the list. A missing or stale snapshot cannot confirm what is there now. Open **Nextcloud files** to check the current folder on the same connection.
 
 For **manual WebDAV**, bind the widget to the same connector and select a read-only scheduled refresh with network access if needed. The widget reads the last committed snapshot of up to eight direct children by modification time. It does not issue live directory requests. Times display in local time. A missing time can make the result partial. Failed refreshes leave the previous snapshot marked stale. An unavailable snapshot is distinct from an empty folder. Check the selected account and last successful time before relying on it. The snapshot is a host cache and cannot serve as a backup.
 
@@ -166,7 +168,7 @@ There is no component database or migration. Revoking a grant or removing the co
 
 ### Testing WebDAV 1.3.0
 
-WebDAV 1.3.0 is in development and requires Aides 0.8.6 or later with chatSummary v1 and Nextcloud host support. Aides 0.8.0 can keep WebDAV 1.0.0. The 1.3.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
+WebDAV 1.3.0 is in development and requires Aides 0.8.6 or later with chatSummary v1, widgetPresentation v1 and Nextcloud host support. Aides 0.8.0 can keep WebDAV 1.0.0. The 1.3.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
 
 In **Settings → Accounts**, set up one connection per HTTPS folder. Where available, test the connection in Accounts. The host checks only that the exact root is a collection with a depth-zero PROPFIND. A public folder may allow this anonymously. Success alone cannot establish the account identity, permission to list children or permission to write.
 
@@ -207,7 +209,7 @@ The host requires a current strong ETag and an exact file size for the WebDAV so
 Use development ZIPs only in isolated debug workspaces. GitHub source
 archives are unsuitable for installation.
 
-Use Node.js 24.12+ and a components checkout that supports the `connectors/` package directory, chatSummary v1 and Nextcloud. The [workflow pin](.github/workflows/check.yml) needs a compatible upstream revision before release. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
+Use Node.js 24.12+ and a components checkout that supports the `connectors/` package directory, chatSummary v1, widgetPresentation v1 and Nextcloud. The [workflow pin](.github/workflows/check.yml) needs a compatible upstream revision before release. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
 
 ~~~sh
 for check in inspect validate locales test

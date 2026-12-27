@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Preview recent WebDAV and Nextcloud files in three widget sizes with separate offline examples. The dashboard still uses each folder’s authorized snapshot.
+- The new connector paths and widget previews require Aides 0.8.6 or later. Existing connections and grants stay unchanged.
+
 ## 1.3.0
 
 ### Added

@@ -1,5 +1,44 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.nextcloud.sample.brief.name",
+          "value": "@l10n:widget.nextcloud.sample.brief.modified",
+          "detail": "@l10n:ui.kind.file"
+        },
+        {
+          "title": "@l10n:widget.nextcloud.sample.team.name",
+          "value": "@l10n:widget.nextcloud.sample.team.modified",
+          "detail": "@l10n:ui.kind.folder"
+        },
+        {
+          "title": "@l10n:widget.nextcloud.sample.agenda.name",
+          "value": "@l10n:widget.nextcloud.sample.agenda.modified",
+          "detail": "@l10n:ui.kind.file"
+        },
+        {
+          "title": "@l10n:widget.nextcloud.sample.poster.name",
+          "value": "@l10n:widget.nextcloud.sample.poster.modified",
+          "detail": "@l10n:ui.kind.file"
+        }
+      ]
+    }
+  },
   "title": "@l10n:widget.nextcloud.name",
   "accessibility": "@l10n:widget.nextcloud.name",
   "emptyState": "@l10n:nc.recent.empty",

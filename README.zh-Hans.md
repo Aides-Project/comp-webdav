@@ -13,7 +13,7 @@
 - 上传新文件或单独批准覆盖指定版本。宿主回读文件并核对 SHA-256 摘要。
 - 在已授权根目录内新建文件夹、复制文件、移动文件或改名。复制和移动禁止覆盖。
 - 单独允许后，在 Nextcloud 查看所选文件至多 50 条历史版本信息。部分结果可能省略较早版本。如需恢复请到原站处理。
-- 单独授权刷新后，通过小组件查看根目录下最近八项变更。不会递归扫描、删除文件或修改共享设置。
+- 单独授权刷新后，小组件可读取根目录下最近八项变更的快照。不会递归扫描、删除文件或修改共享设置。
 
 ## 使用入门 {#getting-started}
 
@@ -55,11 +55,13 @@
 
 ### 最近文件
 
-**Nextcloud 最近文件**读取单个文件夹的上次快照。在领域内选择 Nextcloud 连接和文件夹，授予 `dav.list` 和 `dav.sync`，允许展示和 `snapshot`。要更新快照，还需单独允许该文件夹的存储和自动化，并为 `refresh` 授权定时联网。小组件自身不会执行刷新。按可用的修改时间排列，仅显示本层最多八个文件或文件夹。请核对连接、状态和上次刷新时间。快照缺失或过期时，无法据此判断文件夹现状。请在同一连接的 **Nextcloud 文件** 中查看当前目录。
+在“编辑小组件”中选择“WebDAV 最近更改”或“Nextcloud 最近文件”。两种预览各用一组虚构的名称和修改时间，不访问服务器。小号显示一项，默认中号最多显示三项，大号最多显示六项。仪表盘仅读取所选连接已授权的快照。
+
+**Nextcloud 最近文件**读取单个文件夹的上次快照。在领域内选择 Nextcloud 连接和文件夹，授予 `dav.list` 和 `dav.sync`，允许展示和 `snapshot`。要更新快照，还需单独允许该文件夹的存储和自动化，并为 `refresh` 授权定时联网。小组件自身不会执行刷新。快照按可用的修改时间排列，最多包含本层八个文件或文件夹。请核对连接、状态和上次刷新时间。快照缺失或过期时，无法据此判断文件夹现状。请在同一连接的 **Nextcloud 文件** 中查看当前目录。
 
 ## 使用条件 {#requirements}
 
-开发版需要 Aides 0.8.6 或更新版本、chatSummary v1 和对应的 Nextcloud 宿主支持。旧版 Aides 0.8.0 可继续使用 WebDAV 1.0.0。服务器需提供有效的 HTTPS 证书并可由工作区宿主访问。服务端费用、配额及历史版本保留期由实例运营方决定。覆盖写入要求服务端严格实施版本条件。
+开发版需要 Aides 0.8.6 或更新版本、chatSummary v1、widgetPresentation v1 和对应的 Nextcloud 宿主支持。旧版 Aides 0.8.0 可继续使用 WebDAV 1.0.0。服务器需提供有效的 HTTPS 证书并可由工作区宿主访问。服务端费用、配额及历史版本保留期由实例运营方决定。覆盖写入要求服务端严格实施版本条件。
 
 ## 权限 {#permissions}
 
@@ -83,7 +85,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向支持 `connectors/` 包目录、chatSummary v1 和 Nextcloud 的工具版本中的 cli/index.mts 绝对路径。发布前需将[工作流](.github/workflows/check.yml)固定到兼容的上游提交。只用空输出目录和合成测试数据。
+使用 Node.js 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向支持 `connectors/` 包目录、chatSummary v1、widgetPresentation v1 和 Nextcloud 的工具版本中的 cli/index.mts 绝对路径。发布前需将[工作流](.github/workflows/check.yml)固定到兼容的上游提交。只用空输出目录和合成测试数据。
 
 ~~~sh
 for check in inspect validate locales test
