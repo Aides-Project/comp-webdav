@@ -8,7 +8,7 @@ import page from '../component/views/files.json' with {type:'json'}
 import nextcloud from '../component/views/nextcloud.json' with {type:'json'}
 import widget from '../component/widgets/recent.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/webdav.json' with {type:'json'}
+import connector from '../component/connectors/webdav.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import fixtures from './fixtures/contracts-chat.json' with {type:'json'}

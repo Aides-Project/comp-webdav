@@ -166,7 +166,7 @@ There is no component database or migration. Revoking a grant or removing the co
 
 ### Testing WebDAV 1.3.0
 
-WebDAV 1.3.0 is in development and requires Aides 0.8.3 or later with chatSummary v1 and Nextcloud host support. Aides 0.8.0 can keep WebDAV 1.0.0. The 1.3.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
+WebDAV 1.3.0 is in development and requires Aides 0.8.6 or later with chatSummary v1 and Nextcloud host support. Aides 0.8.0 can keep WebDAV 1.0.0. The 1.3.0 development package preserves the existing connector, resource, Files view, recent widget and temporary download workflow. Review the update, check the retained root and re-enable the required operations and page bindings. Enable `previewfile` only where needed. The upgrade does not add grants. Review any scheduled refresh separately.
 
 In **Settings → Accounts**, set up one connection per HTTPS folder. Where available, test the connection in Accounts. The host checks only that the exact root is a collection with a depth-zero PROPFIND. A public folder may allow this anonymously. Success alone cannot establish the account identity, permission to list children or permission to write.
 
@@ -207,7 +207,7 @@ The host requires a current strong ETag and an exact file size for the WebDAV so
 Use development ZIPs only in isolated debug workspaces. GitHub source
 archives are unsuitable for installation.
 
-Use Node.js 24.12+ and the [pinned components checkout](.github/workflows/check.yml) with chatSummary v1 and Nextcloud support. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
+Use Node.js 24.12+ and a components checkout that supports the `connectors/` package directory, chatSummary v1 and Nextcloud. The [workflow pin](.github/workflows/check.yml) needs a compatible upstream revision before release. Export AIDES_COMPONENT_CLI with the absolute path to cli/index.mts. Use an empty output directory.
 
 ~~~sh
 for check in inspect validate locales test

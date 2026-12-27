@@ -59,7 +59,7 @@
 
 ## 使用条件 {#requirements}
 
-开发版需要 Aides 0.8.3 或更新版本、chatSummary v1 和对应的 Nextcloud 宿主支持。旧版 Aides 0.8.0 可继续使用 WebDAV 1.0.0。服务器需提供有效的 HTTPS 证书并可由工作区宿主访问。服务端费用、配额及历史版本保留期由实例运营方决定。覆盖写入要求服务端严格实施版本条件。
+开发版需要 Aides 0.8.6 或更新版本、chatSummary v1 和对应的 Nextcloud 宿主支持。旧版 Aides 0.8.0 可继续使用 WebDAV 1.0.0。服务器需提供有效的 HTTPS 证书并可由工作区宿主访问。服务端费用、配额及历史版本保留期由实例运营方决定。覆盖写入要求服务端严格实施版本条件。
 
 ## 权限 {#permissions}
 
@@ -83,7 +83,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向[工作流固定的工具提交](.github/workflows/check.yml)中的 cli/index.mts 绝对路径。只用空输出目录和合成测试数据。
+使用 Node.js 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向支持 `connectors/` 包目录、chatSummary v1 和 Nextcloud 的工具版本中的 cli/index.mts 绝对路径。发布前需将[工作流](.github/workflows/check.yml)固定到兼容的上游提交。只用空输出目录和合成测试数据。
 
 ~~~sh
 for check in inspect validate locales test

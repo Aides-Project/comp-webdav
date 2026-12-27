@@ -5,7 +5,7 @@ import {mkdtempSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/nextcloud.json' with {type:'json'}
+import connector from '../component/connectors/nextcloud.json' with {type:'json'}
 import widget from '../component/widgets/nextcloud.json' with {type:'json'}
 import manual from '../component/widgets/recent.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}

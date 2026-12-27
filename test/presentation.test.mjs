@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {cpSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import connector from '../component/connector/webdav.json' with {type:'json'}
+import connector from '../component/connectors/webdav.json' with {type:'json'}
 import page from '../component/views/files.json' with {type:'json'}
 import widget from '../component/widgets/recent.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
@@ -120,7 +120,7 @@ test('Discover a partial language and verify an isolated archive without starter
   const archive=join(tmp,pkg.filename)
   assert.equal(run('verify',archive,archive+'.sha256').sha256,pkg.sha256)
   assert.deepEqual(run('validate',copy).files.sort(),[
-    'component.json','connector/nextcloud.json','connector/webdav.json','locales/en.json','locales/fr.json','locales/zh-Hans.json',
+    'component.json','connectors/nextcloud.json','connectors/webdav.json','locales/en.json','locales/fr.json','locales/zh-Hans.json',
     'skills/nextcloud/SKILL.md','skills/webdav/SKILL.md','views/files.json','views/nextcloud.json',
     'widgets/nextcloud.json','widgets/recent.json'
   ])

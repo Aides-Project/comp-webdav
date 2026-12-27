@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with {type:'json'}
-import nextcloud from '../component/connector/nextcloud.json' with {type:'json'}
-import manual from '../component/connector/webdav.json' with {type:'json'}
+import nextcloud from '../component/connectors/nextcloud.json' with {type:'json'}
+import manual from '../component/connectors/webdav.json' with {type:'json'}
 import manualContracts from './fixtures/contracts.json' with {type:'json'}
 import contracts from './fixtures/nextcloud-contracts.json' with {type:'json'}
 
